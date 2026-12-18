@@ -1076,6 +1076,31 @@ body{padding:0;background:white}
 }
 
 
+.dpNotes{margin:1.25em 0 .35em;padding-top:1em;border-top:1px solid #ccdcd7;color:#21393d;max-width:100%;overflow-wrap:anywhere}
+.dpNotes>small{color:#8b452c;font-weight:700;letter-spacing:.08em}
+.dpNotes h4{margin:.3em 0 .5em;font-size:1.1em;color:#15575a}
+.dpNotes p{margin:.55em 0 .9em;line-height:1.8}
+.dpNotes table{width:100%;border-collapse:collapse;table-layout:fixed;line-height:1.72;font-size:.96em;background:#fff}
+.dpNotes td,.dpNotes th{vertical-align:top;border:1px solid #ccdcd7;padding:.58em .75em;text-align:left;white-space:normal;overflow-wrap:anywhere}
+.dpNotes th{color:#174d48;background:#f5f9f6;font-weight:650}
+.dpNotes thead th{background:#e3f0e9}
+.dpNotes th:first-child{width:22%}
+.dpNotes .dpColName{display:none}
+@media screen and (max-width:720px){
+ .dpNotes table,.dpNotes tbody,.dpNotes tr,.dpNotes th,.dpNotes td{display:block;width:100%;box-sizing:border-box}
+ .dpNotes thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ .dpNotes th:first-child{width:100%;padding:.45em .6em;background:#e3f0e9}
+ .dpNotes td{border-width:0 1px 1px;padding:.55em .65em}
+ .dpNotes tr{margin:0 0 .82em}
+ .dpNotes .dpColName{display:block;color:#78432d;font-size:.89em;font-weight:650}
+}
+@media print{
+ .dpNotes>small,.dpNotes h4,.dpNotes h4+p{break-after:avoid}
+ .dpNotes table{font-size:10pt;line-height:1.45}
+ .dpNotes th,.dpNotes td{padding:3pt 5pt}
+ .dpNotes tr{break-inside:avoid}
+ .dpNotes thead{display:table-header-group}
+}
 [hidden]{display:none!important}
 body{font-size:16px}
 
@@ -1946,9 +1971,20 @@ function phStory(p){
 const dpInner=name=>name.replaceAll('《','〈').replaceAll('》','〉');
 const dpHeadings = new Set(db.deep.flatMap(d=>d.heads));
 const dpFor=p=>db.deep[phCards.indexOf(p)];
-const dpTerms=p=>{const d=dpFor(p);return [d.source,...d.story,d.question,...d.argument,...d.text,d.pairQ,d.pairA].join('|')};
+const dpTerms=p=>{const d=dpFor(p);return [d.source,...d.story,d.question,...d.argument,...noteText(d.notes),...d.text,d.pairQ,d.pairA].join('|')};
 function dpParagraphs(block){
  return block.map(x=>dpHeadings.has(x)||/^(第[一二三]变|第[一二三四五六]道判断)　/.test(x)?'<h4>'+esc(x)+'</h4>':'<p>'+esc(x)+'</p>').join('')
+}
+function noteText(x) {
+ if(!x)return [];
+ return [x.title,x.lead,x.cols.join('　'),...x.rows.map(row=>row.join('　')),x.end]
+}
+function noteTable(x){
+ if(!x)return '';
+ const heading='<h4>'+esc(x.title)+'</h4>';
+ const head='<thead><tr>'+x.cols.map(z=>'<th scope="col">'+esc(z)+'</th>').join('')+'</tr></thead>';
+ const body='<tbody>'+x.rows.map(row=>'<tr>'+row.map((t,n)=>n?'<td><span class="dpColName" aria-hidden="true">'+esc(x.cols[n])+'</span><span>'+esc(t)+'</span></td>':'<th scope="row">'+esc(t)+'</th>').join('')+'</tr>').join('')+'</tbody>';
+ return '<section class="dpNotes"><small>备课表</small>'+heading+'<p>'+esc(x.lead)+'</p><table aria-label="'+esc(x.title)+'">'+head+body+'</table><p>'+esc(x.end)+'</p></section>'
 }
 function phBody(p,show=false,student=false,stage=false){
  const d=dpFor(p), ask=p.num?'回到课文':'回到活动', mate=dpInner(phCards[d.partner].book);
@@ -1969,7 +2005,7 @@ function phBody(p,show=false,student=false,stage=false){
  if(p.notice&&p.num!==60)a+='<div class="phNotice">'+esc(p.notice)+'</div>';
  a+=response('先作判断 · 问题分析与参考回答',line('从哪里想起',p.why)+line('初步回答',p.answer)+(p.storyReply?line('故事里的问题',p.storyReply):''));
  a+=q('02','再追问',d.question);
- a+=response('深入分析 · 检验刚才的判断',block('换个角度想',d.argument));
+ a+=response('深入分析 · 检验刚才的判断',block('换个角度想',d.argument)+(student?'':noteTable(d.notes)));
  a+=q('03',ask,p.ask);
  a+=response('回读与辨析 · 用原文回答',line(p.num?'文本依据与回答':'活动分析与回答',p.reading)+block(p.num?'再读一遍':'换一种做法',d.text));
  if(p.extra.length){
@@ -1989,7 +2025,7 @@ function phLesson(i){
 }
 function phText(i){
  const p=phCards[i],d=dpFor(p);
- return ['哲学思辨　'+p.topic,phWhere(p),'1．'+p.question,'故事详讲　'+phStoryTitle(p),d.source,...d.story,'简版备用　'+p.story,p.notice,'问题分析　'+p.why,'参考回答　'+p.answer,p.storyReply?'故事里的问题　'+p.storyReply:'','2．'+d.question,...d.argument,'3．'+p.ask,'文本分析与参考回答　'+p.reading,...d.text,...p.extra.flat(),'4．对读《'+dpInner(phCards[d.partner].book)+'》　'+d.pairQ,d.pairA,d.url?'故事延伸阅读　'+d.url:'',...p.refs.map(x=>x.join('　'))].filter(Boolean).join('\n')
+ return ['哲学思辨　'+p.topic,phWhere(p),'1．'+p.question,'故事详讲　'+phStoryTitle(p),d.source,...d.story,'简版备用　'+p.story,p.notice,'问题分析　'+p.why,'参考回答　'+p.answer,p.storyReply?'故事里的问题　'+p.storyReply:'','2．'+d.question,...d.argument,...noteText(d.notes),'3．'+p.ask,'文本分析与参考回答　'+p.reading,...d.text,...p.extra.flat(),'4．对读《'+dpInner(phCards[d.partner].book)+'》　'+d.pairQ,d.pairA,d.url?'故事延伸阅读　'+d.url:'',...p.refs.map(x=>x.join('　'))].filter(Boolean).join('\n')
 }
 
 function dpMatch(p,i){
@@ -1998,12 +2034,12 @@ function dpMatch(p,i){
  const words=needle.trim().split(/\s+/).map(clean).filter(w=>w&&!shown.includes(w)).sort((a,b)=>b.length-a.length);
  if(!words.length)return '';
  for(const term of words){
-  for(const [k,ls] of [d.story,d.argument,d.text].entries()){
+  for(const [k,ls] of [d.story,d.argument,d.text,noteText(d.notes)].entries()){
    let head='';
    for(const [j,x] of ls.entries()){
     if(dpHeadings.has(x)||/^(第[一二三]变|第[一二三四五六]道判断)　/.test(x))head=x;
     if(!clean(x).includes(term))continue;
-    const label=['故事详讲','深入分析',p.num?'课文细读':'活动分析'][k];
+    const label=['故事详讲','深入分析',p.num?'课文细读':'活动分析','备课表'][k];
     const full=label+(head?' · '+head:'');
     const pos=x.toLowerCase().indexOf(term),a=Math.max(pos-14,0),b=a+Math.max(55,term.length+24);
     const excerpt=head===x?'':(a?'…':'')+x.slice(a,b)+(x.length>b?'…':'');
@@ -2016,7 +2052,7 @@ function dpMatch(p,i){
 function dpLocate(area,id){
  const [k,n]=id.split('-').map(Number);
  const box=area?.querySelectorAll?.('#phInner .dpTale,#phInner .dpRead')[k];
- const el=box?.querySelectorAll('h4,p')[n];
+ const el=k===3?area?.querySelector?.('#phInner .dpNotes'):box?.querySelectorAll('h4,p')[n];
  if(!el)return false;
  const fold=el.closest('details');
  if(fold)fold.open=true;
@@ -3100,7 +3136,7 @@ const essayCards=a=>[dsType(a),a.label,dsPair(a)[2],a.title].filter(Boolean).joi
 for(let i=0;i<levels.length;i++){
  const n=levels[i],c=SL[i],ph=phCards[i],mq=mqCards[i],u=zu[i],d=db.deep[i],v=pw[i],place=pos(n);
  register('b',i,n,place,c.f.join(' · '),[cnLabel(c),c.q,c.a,S.items[c.cl],ph.topic,c.rec],db.book[n].slice(0,2));
- register('f',i,n+' · '+ph.topic,phStoryTitle(ph)+' · '+place,ph.question,[ph.ask,ph.why,ph.answer,ph.reading,ph.story,ph.storyReply,ph.extra,d.source,d.story,d.question,d.argument,d.text,d.pairQ,d.pairA,levels[d.partner]]);
+ register('f',i,n+' · '+ph.topic,phStoryTitle(ph)+' · '+place,ph.question,[ph.ask,ph.why,ph.answer,ph.reading,ph.story,ph.storyReply,ph.extra,d.source,d.story,d.question,d.argument,noteText(d.notes),d.text,d.pairQ,d.pairA,levels[d.partner]]);
  register('m',i,n+' · '+mq.author,mqLabel(mq),mq.quote,[mq.comment,mq.rel]);
  register('z',i,n+' · '+u.point,zwSource(u.id),u.fact,[u.text,mq.quote,u.mode],u.themes.map(t=>zt[t][0]));
  register('w',i,n+' · '+v.method,zwSource(u.id),v.idea,[v.story,v.first,v.point,v.model,v.note,v.ask],v.themes.map(t=>zt[t][0]));
@@ -3991,7 +4027,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-ac5070793fb2.bin", 589824], ["lesson-1f3d67adb990.bin", 589824], ["lesson-10e4d1b351a8.bin", 589824], ["lesson-714e95de3971.bin", 589824], ["lesson-c70aec591e22.bin", 589824], ["lesson-cea4019d55bb.bin", 589824], ["lesson-df18418daaf4.bin", 589824], ["lesson-fa38fecab06f.bin", 334252]];
+const resources=[["lesson-ed9e937b93c1.bin", 589824], ["lesson-83c438565e4d.bin", 589824], ["lesson-33b0a0edab05.bin", 589824], ["lesson-e68e189ee955.bin", 589824], ["lesson-d81bb738c5a1.bin", 589824], ["lesson-6d07e150cd81.bin", 589824], ["lesson-ed8466039119.bin", 589824], ["lesson-6634d3a25dcd.bin", 337035]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
