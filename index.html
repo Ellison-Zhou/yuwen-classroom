@@ -1915,27 +1915,27 @@ const phNo=p=>String(p.num).padStart(3,'0');
 const phTag=p=>p.num?'课件 '+phNo(p)+' · 第 '+p.page+' 页':'活动单元 · 补充设计';
 const phWhere=p=>p.num?'蒋俊秋《语文课与哲学思考分享》 · '+phTag(p):'活动单元 · 补充设计，情境为自拟';
 const phStoryTitle=p=>p.story.slice(1,p.story.indexOf('】'));
-const phTopics=p=>[dpTerms(p),p.topic,p.question,p.ask,p.story,p.why,p.answer,p.reading,p.storyReply,p.title,...p.extra.flat(),p.notice,p.num?'哲思'+phNo(p):'补充设计'].join('|');
+const phTopics=p=>[p.revised?'六篇修订 哲学故事与解析':'',dpTerms(p),p.topic,p.question,p.ask,p.story,p.why,p.answer,p.reading,p.storyReply,p.title,...p.extra.flat(),p.notice,p.num?'哲思'+phNo(p):'补充设计'].join('|');
 const phNumber=n=>phCards.findIndex(p=>p.num===n);
 function phMethod(){
  const open=(n,t)=>'<button data-phjump="'+phNumber(n)+'">'+esc(t)+'</button>';
  return '<details class="phMethod"><summary>怎样用好快讲与深入讨论 <span>课件导读与示范</span></summary>'+
- '<div class="phTips"><div><h3>先讲故事，再请学生改一次答案</h3><p>快讲约 3 分钟，可用课件简版和第一问。深入讨论可留 10–15 分钟。讲到故事转折时先停下，请两位同学各写一个判断。再给出追问，让他们说明原判断需增加什么条件，回读课文找一句能支持或限制自己的话。最后把对读题留给同桌交换作答。</p><h3>如果学生已经答出“旷达”，还要追问什么？</h3><p>一个结论会略过作者走到这一步的过程。读《赤壁赋》，让学生分别替客与苏子选择一个比较尺度，再问为什么月亮还在，人的感受却变了。读《劝学》，请学生用“假”的例子检验“坚持”能否概括全篇。读《我与地坛》，沿着母亲寻找儿子的脚步，解释“坚强”漏掉了谁的付出。</p>'+
+ '<div class="phTips"><div><h3>先讲故事，再请学生改一次答案</h3><p>快讲约 3 分钟，可用简版故事和第一问。深入讨论可留 10–15 分钟。讲到故事转折时先停下，请两位同学各写一个判断。再给出追问，让他们说明原判断需增加什么条件，回读课文找一句能支持或限制自己的话。最后把对读题留给同桌交换作答。</p><h3>如果学生已经答出“旷达”，还要追问什么？</h3><p>一个结论会略过作者走到这一步的过程。读《赤壁赋》，让学生分别替客与苏子选择一个比较尺度，再问为什么月亮还在，人的感受却变了。读《劝学》，请学生用“假”的例子检验“坚持”能否概括全篇。读《我与地坛》，沿着母亲寻找儿子的脚步，解释“坚强”漏掉了谁的付出。</p>'+
  '<h3>文本 → 问题 → 哲学 → 回文本 → 表达</h3><p>先用 1 分钟圈出有张力的字句，再用 1 分钟提出两种可能的解释。读完小故事，请学生用 1–2 分钟在文中找支持或限制自己看法的证据，最后用一句话说明观点发生了什么变化。回到课堂时只选一个切口，始终追问“你的依据是哪一句？”</p>'+
  '<p>试以《沁园春·长沙》为例。先比较“击”与“飞”、“翔”与“游”，再看意象怎样构成意境。由“竞自由”追问青春的选择，回到“中流击水”说明选择怎样变成行动。'+open(1,'看完整示范 →')+'</p></div>'+
  '<div><h3>群文讨论 · 青春怎样成为自己的选择？</h3><p>每组从一篇课文找一句证据，说明人物有哪些选择、受什么限制、愿意付出什么代价。互换证据后，尝试修正原有结论。</p><div class="phGroup">'+open(3,'红烛 · 奉献与自我实现')+open(40,'庖丁解牛 · 规律与自由')+open(58,'变形记 · 用处与人的价值')+open(105,'玩偶之家 · 爱与平等')+'</div>'+
- '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问、简版故事和回归追问据课件整理，引句按教材校订，解读与答案供讨论，允许有证据的不同意见。</p></div></div></details>'
+ '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇故事与解析据《哲学故事与解析》修订，引句按教材校订，解读与答案供讨论，允许有证据的不同意见。</p></div></div></details>'
 }
 function phSwitch(){
  return '<div class="phSwitch"><div class="flex"><button data-phmode="0" aria-pressed="'+(!phMode&&!mqMode)+'">课文与考点</button><button data-phmode="1" aria-pressed="'+phMode+'">哲学思辨</button><button data-phmode="2" aria-pressed="'+mqMode+'">名家点睛</button></div><small>140 篇课文与整本书　·　4 个活动单元</small></div>'+(mqMode?'<p class="mqHint">按篇名、作者、出处或引语查找。点“投屏赏读”先读引语，再展开收束语。标为“对读”的引语用来比较阅读，收束语为备课补写。部分来源为转引，联网可核对。</p>':phMethod())
 }
 function phIndex(found){
- return '<div class="dpIndexLead"><div><b>故事详讲与课文对读</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button data-phjump="31">《我与地坛》 →</button><button data-phjump="32">《赤壁赋》 →</button><button data-phjump="1">《立在地球边上放号》 →</button></div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
+ return '<div class="dpIndexLead"><div><b>故事详讲与课文对读</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="31">《我与地坛》 →</button><button data-phjump="32">《赤壁赋》 →</button><button data-phjump="1">《立在地球边上放号》 →</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
  shelfBooks.map(v=>{
   const ls=found.filter(c=>db.book[levels[c.num-1]][0]===v);if(!ls.length)return '';
   return '<section class="phShelf"><h2>'+v+' <small>'+ls.length+' 个条目</small></h2>'+ls.map(c=>{
    const i=c.num-1,p=phCards[i];
-   return '<article class="phRow"><div><small>'+phTag(p)+'</small><h3>'+esc(p.book)+'</h3><span>'+esc(p.topic)+'</span></div><div><button data-phjump="'+i+'">'+esc(p.question)+'</button><span class="dpHook">追问　'+esc(dpFor(p).question)+'</span><p>'+esc(p.ask)+'</p><small>'+(p.num?'故事':'情境')+' · '+esc(phStoryTitle(p))+'　·　对读《'+esc(dpInner(phCards[dpFor(p).partner].book))+'》</small>'+dpMatch(p,i)+'</div><div><button class="prim" data-phjump="'+i+'">看分析与回答</button><button data-phstage="'+i+'">投屏提问</button></div></article>'
+   return '<article class="phRow"><div><small>'+phTag(p)+(p.revised?' · 修订':'')+'</small><h3>'+esc(p.book)+'</h3><span>'+esc(p.topic)+'</span></div><div><button data-phjump="'+i+'">'+esc(p.question)+'</button><span class="dpHook">追问　'+esc(dpFor(p).question)+'</span><p>'+esc(p.ask)+'</p><small>'+(p.num?'故事':'情境')+' · '+esc(phStoryTitle(p))+'　·　对读《'+esc(dpInner(phCards[dpFor(p).partner].book))+'》</small>'+dpMatch(p,i)+'</div><div><button class="prim" data-phjump="'+i+'">看分析与回答</button><button data-phstage="'+i+'">投屏提问</button></div></article>'
   }).join('')+'</section>'
  }).join('')
 }
@@ -1964,7 +1964,7 @@ function phBody(p,show=false,student=false,stage=false){
  a+=q('01',p.num?'哲学问题':'思辨问题',p.question);
  a+=disclose((p.num?'故事详讲':'情境详讲')+' · '+title,full,true,'dpStory');
  if(!student){
-  a+=disclose(p.num?'课件简版 · 快讲用':'情境简版 · 快讲用',(show?'<small class="dpPrintShort">简版备用</small>':'')+short,false,'dpShort');
+  a+=disclose(p.revised?'故事简版 · 快讲用':p.num?'课件简版 · 快讲用':'情境简版 · 快讲用',(show?'<small class="dpPrintShort">简版备用</small>':'')+short,false,'dpShort');
  }
  if(p.notice&&p.num!==60)a+='<div class="phNotice">'+esc(p.notice)+'</div>';
  a+=response('先作判断 · 问题分析与参考回答',line('从哪里想起',p.why)+line('初步回答',p.answer)+(p.storyReply?line('故事里的问题',p.storyReply):''));
@@ -1981,7 +1981,7 @@ function phBody(p,show=false,student=false,stage=false){
 }
 function phFoot(p){
  const d=dpFor(p);
- return '<div class="phFoot">'+esc(phWhere(p))+(p.num?'。提问和简版故事据课件整理，课文引句按教材校订。详讲含原典转述与课堂设想，补写情节和分析供讨论。':'。情境及解读供教学使用。')+(d.url?' '+link(d.url,'故事延伸阅读 · '+esc(d.url.split('/')[2].replace(/^www\./,''))):'')+(p.refs.length?'<div>'+p.refs.map(([t,u])=>link(u,esc(t))).join('　')+'</div>':'')+'</div>'
+ return '<div class="phFoot">'+esc(phWhere(p))+(p.revised?'。提问沿用课件，故事与解析据《哲学故事与解析》修订。课堂设例供讨论。':p.num?'。提问和简版故事据课件整理，课文引句按教材校订。详讲含原典转述与课堂设想，补写情节和分析供讨论。':'。情境及解读供教学使用。')+(d.url?' '+link(d.url,(p.revised?'查阅原典 · ':'故事延伸阅读 · ')+esc(d.url.split('/')[2].replace(/^www\./,''))):'')+(p.refs.length?'<div>'+p.refs.map(([t,u])=>link(u,esc(t))).join('　')+'</div>':'')+'</div>'
 }
 function phLesson(i){
  const p=phCards[i];
@@ -2043,7 +2043,8 @@ function phStage(i){
  dlg.showModal();dlg.scrollTop=0
 }
 function phClick(v,bt){
- if('phmode'in v){phMode=v.phmode==='1';mqMode=v.phmode==='2';render()}
+ if('phsix'in v){taskFilter=dimFilter=kindFilter=shelf='';needle=needle==='六篇修订'?'':'六篇修订';render()}
+ else if('phmode'in v){phMode=v.phmode==='1';mqMode=v.phmode==='2';render()}
  else if('phjump'in v||'dpnext'in v){if('phjump'in v)phBack=window.scrollY;bookGo(+('phjump'in v?v.phjump:v.dpnext));const area=$('phLesson');area?.querySelectorAll?.('.phPrimary').forEach(el=>el.open=true);if(!('dpmatch'in v&&dpLocate(area,v.dpmatch)))area?.scrollIntoView({block:'start'})}
  else if('dpsection'in v){
    const host=bt.closest('#phInner');
@@ -3990,7 +3991,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-68a2a3a14e52.bin", 589824], ["lesson-43973c0e739d.bin", 589824], ["lesson-a0f14136a544.bin", 589824], ["lesson-a1537d65d170.bin", 589824], ["lesson-c393666dabeb.bin", 589824], ["lesson-5dca51baf27b.bin", 589824], ["lesson-9ebbb2468b12.bin", 589824], ["lesson-a0d815572bee.bin", 331754]];
+const resources=[["lesson-ac5070793fb2.bin", 589824], ["lesson-1f3d67adb990.bin", 589824], ["lesson-10e4d1b351a8.bin", 589824], ["lesson-714e95de3971.bin", 589824], ["lesson-c70aec591e22.bin", 589824], ["lesson-cea4019d55bb.bin", 589824], ["lesson-df18418daaf4.bin", 589824], ["lesson-fa38fecab06f.bin", 334252]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
