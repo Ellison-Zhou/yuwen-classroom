@@ -1963,13 +1963,13 @@ function phMethod(){
  '<h3>文本 → 问题 → 哲学 → 回文本 → 表达</h3><p>先用 1 分钟圈出有张力的字句，再用 1 分钟提出两种可能的解释。读完小故事，请学生用 1–2 分钟在文中找支持或限制自己看法的证据，最后用一句话说明观点发生了什么变化。回到课堂时只选一个切口，始终追问“你的依据是哪一句？”</p>'+
  '<p>试以《沁园春·长沙》为例。先比较“击”与“飞”、“翔”与“游”，再看意象怎样构成意境。由“竞自由”追问青春的选择，回到“中流击水”说明选择怎样变成行动。'+open(1,'看完整示范 →')+'</p></div>'+
  '<div><h3>群文讨论 · 青春怎样成为自己的选择？</h3><p>每组从一篇课文找一句证据，说明人物有哪些选择、受什么限制、愿意付出什么代价。互换证据后，尝试修正原有结论。</p><div class="phGroup">'+open(3,'红烛 · 奉献与自我实现')+open(40,'庖丁解牛 · 规律与自由')+open(58,'变形记 · 用处与人的价值')+open(105,'玩偶之家 · 爱与平等')+'</div>'+
- '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。《哦，香雪》至《鸿门宴》共 38 篇由 DeepSeek 网页版开启深度思考重写。自《窦娥冤》起的 18 篇由豆包网页版使用「工作 · 深度」模式重写。以上篇目均经校订。欢迎提出有文本依据的不同理解。</p></div></div></details>'
+ '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。《哦，香雪》至《鸿门宴》共 38 篇由 DeepSeek 网页版开启深度思考重写。自《窦娥冤》起的 26 篇由豆包网页版使用「工作 · 深度」模式重写。以上篇目均经校订。欢迎提出有文本依据的不同理解。</p></div></div></details>'
 }
 function phSwitch(){
  return '<div class="phSwitch"><div class="flex"><button data-phmode="0" aria-pressed="'+(!phMode&&!mqMode)+'">课文与考点</button><button data-phmode="1" aria-pressed="'+phMode+'">哲学思辨</button><button data-phmode="2" aria-pressed="'+mqMode+'">名家点睛</button></div><small>140 篇课文与整本书　·　4 个活动单元</small></div>'+(mqMode?'<p class="mqHint">按篇名、作者、出处或引语查找。点“投屏赏读”先读引语，再展开收束语。标为“对读”的引语用来比较阅读，收束语为备课补写。部分来源为转引，联网可核对。</p>':phMethod())
 }
 function phIndex(found){
- return '<div class="dpIndexLead"><div><b>'+(needle==='新编详讲'?'新编详讲 · '+found.length+' 篇':'故事详讲与课文对读')+'</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button type="button" data-copy-lesson="new" aria-live="polite" title="打开时显示已重写的篇目，也可浏览全库">复制新编目录链接</button><button data-phnew aria-pressed="'+(needle==='新编详讲')+'">'+(needle==='新编详讲'?'查看全部篇目':'新编详讲 · 56 篇')+'</button><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='新编详讲'?[...new Set([found[0],...found.slice(-2)])].filter(Boolean).map(c=>'<button data-phjump="'+(c.num-1)+'">《'+esc(dpInner(phCards[c.num-1].book))+'》</button>').join(''):needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="6">《哦，香雪》</button><button data-phjump="31">《我与地坛》</button><button data-phjump="32">《赤壁赋》</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
+ return '<div class="dpIndexLead"><div><b>'+(needle==='新编详讲'?'新编详讲 · '+found.length+' 篇':'故事详讲与课文对读')+'</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button type="button" data-copy-lesson="new" aria-live="polite" title="打开时显示已重写的篇目，也可浏览全库">复制新编目录链接</button><button data-phnew aria-pressed="'+(needle==='新编详讲')+'">'+(needle==='新编详讲'?'查看全部篇目':'新编详讲 · 64 篇')+'</button><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='新编详讲'?[...new Set([found[0],...found.slice(-2)])].filter(Boolean).map(c=>'<button data-phjump="'+(c.num-1)+'">《'+esc(dpInner(phCards[c.num-1].book))+'》</button>').join(''):needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="6">《哦，香雪》</button><button data-phjump="31">《我与地坛》</button><button data-phjump="32">《赤壁赋》</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
  shelfBooks.map(v=>{
   const ls=found.filter(c=>db.book[levels[c.num-1]][0]===v);if(!ls.length)return '';
   return '<section class="phShelf"><h2>'+v+' <small>'+ls.length+' 个条目</small></h2>'+ls.map(c=>{
@@ -4063,7 +4063,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-8f87e72f629b.bin", 589824], ["lesson-485fb74fcd7f.bin", 589824], ["lesson-59f422a0881a.bin", 589824], ["lesson-f1c46ecc6007.bin", 589824], ["lesson-f166d41cfd99.bin", 589824], ["lesson-786487e87cbe.bin", 589824], ["lesson-18ed69de5257.bin", 589824], ["lesson-b43c53f20af0.bin", 455303]];
+const resources=[["lesson-a583096c0fea.bin", 589824], ["lesson-1a0d68c17935.bin", 589824], ["lesson-d3c6c7ee7f9c.bin", 589824], ["lesson-e61369141ced.bin", 589824], ["lesson-7dea37a75b6b.bin", 589824], ["lesson-efa56220e894.bin", 589824], ["lesson-249e58327b80.bin", 589824], ["lesson-3631d3399645.bin", 473434]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
