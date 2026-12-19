@@ -1101,6 +1101,20 @@ body{padding:0;background:white}
  .dpNotes tr{break-inside:avoid}
  .dpNotes thead{display:table-header-group}
 }
+@media screen and (max-width:480px){
+ #phLesson>.line:first-child{gap:10px}
+ #phLesson>.line:first-child h3{margin:0;width:100%;font-size:19px}
+ #phLesson>.line:first-child h3 span{margin:3px 0 0;max-width:100%;padding:3px 7px}
+ #phLesson>.line:first-child>.flex{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #phLesson>.line:first-child>.flex>button{margin:0;min-height:36px;padding:4px 3px;line-height:1.4}
+ #phLesson>.line:first-child>.flex>button:last-child:nth-child(odd){grid-column:1/-1}
+ #phLesson .dpNav{grid-template-columns:.76fr 1.24fr 1.24fr .76fr}
+ #phLesson .dpNav button{min-height:38px;line-height:1.25;padding:5px 1px}
+ .dpPicks button{min-height:36px}
+}
+@media screen and (min-width:385px) and (max-width:480px){
+ #phLesson>.line:first-child>.flex{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
 [hidden]{display:none!important}
 body{font-size:16px}
 
@@ -1949,13 +1963,13 @@ function phMethod(){
  '<h3>文本 → 问题 → 哲学 → 回文本 → 表达</h3><p>先用 1 分钟圈出有张力的字句，再用 1 分钟提出两种可能的解释。读完小故事，请学生用 1–2 分钟在文中找支持或限制自己看法的证据，最后用一句话说明观点发生了什么变化。回到课堂时只选一个切口，始终追问“你的依据是哪一句？”</p>'+
  '<p>试以《沁园春·长沙》为例。先比较“击”与“飞”、“翔”与“游”，再看意象怎样构成意境。由“竞自由”追问青春的选择，回到“中流击水”说明选择怎样变成行动。'+open(1,'看完整示范 →')+'</p></div>'+
  '<div><h3>群文讨论 · 青春怎样成为自己的选择？</h3><p>每组从一篇课文找一句证据，说明人物有哪些选择、受什么限制、愿意付出什么代价。互换证据后，尝试修正原有结论。</p><div class="phGroup">'+open(3,'红烛 · 奉献与自我实现')+open(40,'庖丁解牛 · 规律与自由')+open(58,'变形记 · 用处与人的价值')+open(105,'玩偶之家 · 爱与平等')+'</div>'+
- '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。自《哦，香雪》起，已有 18 篇由 DeepSeek 网页版开启深度思考重写并经校订。欢迎提出有文本依据的不同理解。</p></div></div></details>'
+ '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。自《哦，香雪》起，已有 21 篇由 DeepSeek 网页版开启深度思考重写并经校订。欢迎提出有文本依据的不同理解。</p></div></div></details>'
 }
 function phSwitch(){
  return '<div class="phSwitch"><div class="flex"><button data-phmode="0" aria-pressed="'+(!phMode&&!mqMode)+'">课文与考点</button><button data-phmode="1" aria-pressed="'+phMode+'">哲学思辨</button><button data-phmode="2" aria-pressed="'+mqMode+'">名家点睛</button></div><small>140 篇课文与整本书　·　4 个活动单元</small></div>'+(mqMode?'<p class="mqHint">按篇名、作者、出处或引语查找。点“投屏赏读”先读引语，再展开收束语。标为“对读”的引语用来比较阅读，收束语为备课补写。部分来源为转引，联网可核对。</p>':phMethod())
 }
 function phIndex(found){
- return '<div class="dpIndexLead"><div><b>故事详讲与课文对读</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button data-phnew aria-pressed="'+(needle==='新编详讲')+'">'+(needle==='新编详讲'?'查看全部篇目':'新编详讲 · 18 篇')+'</button><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="6">《哦，香雪》</button><button data-phjump="31">《我与地坛》</button><button data-phjump="32">《赤壁赋》</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
+ return '<div class="dpIndexLead"><div><b>'+(needle==='新编详讲'?'新编详讲 · '+found.length+' 篇':'故事详讲与课文对读')+'</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button type="button" data-copy-lesson="new" aria-live="polite" title="打开时显示已重写的篇目，也可浏览全库">复制新编目录链接</button><button data-phnew aria-pressed="'+(needle==='新编详讲')+'">'+(needle==='新编详讲'?'查看全部篇目':'新编详讲 · 21 篇')+'</button><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='新编详讲'?[...new Set([found[0],...found.slice(-2)])].filter(Boolean).map(c=>'<button data-phjump="'+(c.num-1)+'">《'+esc(dpInner(phCards[c.num-1].book))+'》</button>').join(''):needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="6">《哦，香雪》</button><button data-phjump="31">《我与地坛》</button><button data-phjump="32">《赤壁赋》</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
  shelfBooks.map(v=>{
   const ls=found.filter(c=>db.book[levels[c.num-1]][0]===v);if(!ls.length)return '';
   return '<section class="phShelf"><h2>'+v+' <small>'+ls.length+' 个条目</small></h2>'+ls.map(c=>{
@@ -2027,7 +2041,7 @@ function phFoot(p){
 }
 function phLesson(i){
  const p=phCards[i];
- return '<section class="phBox" id="phLesson"><div class="line"><h3>哲学思辨 <span>'+esc(p.topic)+'</span></h3><div class="flex screen">'+desk.addBtn('f'+i,true)+'<button data-phprint="student" data-phi="'+i+'">打印学生题单</button><button data-phprint="teacher" data-phi="'+i+'">打印教师讲义</button><button data-pwlesson="'+i+'">写进高考作文 ↓</button><button data-phalt="'+i+'">展开全部讲解</button><button class="prim" data-phstage="'+i+'">投屏提问</button></div></div><div id="phInner">'+phBody(p)+'</div>'+phFoot(p)+'</section>'
+ return '<section class="phBox" id="phLesson"><div class="line"><h3>哲学思辨 <span>《'+esc(dpInner(p.book))+'》 · '+esc(p.topic)+'</span></h3><div class="flex screen">'+desk.addBtn('f'+i,true)+'<button type="button" data-copy-lesson="'+(i+1)+'" aria-live="polite" title="链接直达本篇，收件人也能浏览整座检索库">复制本篇链接</button><button data-phprint="student" data-phi="'+i+'">打印学生题单</button><button data-phprint="teacher" data-phi="'+i+'">打印教师讲义</button><button data-pwlesson="'+i+'">写进高考作文 ↓</button><button data-phalt="'+i+'">展开全部讲解</button><button class="prim" data-phstage="'+i+'">投屏提问</button></div></div><div id="phInner">'+phBody(p)+'</div>'+phFoot(p)+'</section>'
 }
 function phText(i){
  const p=phCards[i],d=dpFor(p);
@@ -4010,6 +4024,21 @@ return {click,after,addBtn,planBtn,retryBtn,compareBtn};
 
 })();
 render();
+
+// Only handle a validated catalogue filter or a stable 1-based lesson number.
+function openPhilosophyRoute(route) {
+  const n=Number(route);
+  if(route!=='new'&&!(Number.isInteger(n)&&String(n)===route&&n>=1&&n<=phCards.length))return;
+  phMode=true;mqMode=false;phBack=0;
+  if(route==='new'){
+    needle='新编详讲';
+    taskFilter=dimFilter=kindFilter=shelf='';
+    render();
+    document.querySelector('.dpIndexLead')?.scrollIntoView({block:'start'});
+  }else {
+    phClick({phjump:String(n-1)});
+  }
+}
 </script><script>(() => {
 'use strict';
 const by=id=>document.getElementById(id), card=by('loadCard'), app=by('webApp');
@@ -4034,7 +4063,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-4650de8b8ea7.bin", 589824], ["lesson-9761d78ce13d.bin", 589824], ["lesson-49f366c4ad90.bin", 589824], ["lesson-3b9ca646827e.bin", 589824], ["lesson-668687c8f3c1.bin", 589824], ["lesson-99712afd15a7.bin", 589824], ["lesson-e403789fc2e8.bin", 589824], ["lesson-7477659918b5.bin", 364402]];
+const resources=[["lesson-98c0c484975e.bin", 589824], ["lesson-e0656a0b4178.bin", 589824], ["lesson-0d5758988ca3.bin", 589824], ["lesson-d34194633fd7.bin", 589824], ["lesson-7e0ff806b339.bin", 589824], ["lesson-2b11a93567f1.bin", 589824], ["lesson-97d577ea4cea.bin", 589824], ["lesson-7fac4eaeafa4.bin", 370920]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
@@ -4093,8 +4122,8 @@ async function uncompress(buffer){
  await readScript('inflate.js');
  return new TextDecoder().decode(window.pako.ungzip(new Uint8Array(buffer)));
 }
-function copyFallback(){
- const box=by('linkManual');box.hidden=false;const text=by('linkText');text.value=location.origin+location.pathname+'#'+identity;
+function copyFallback(phAddr){
+ const box=by('linkManual');box.hidden=false;const text=by('linkText');text.value=phAddr||location.origin+location.pathname+'#'+identity;
  text.focus();text.select();text.setSelectionRange(0,text.value.length)
 }
 function wire(){
@@ -4113,6 +4142,26 @@ function wire(){
  by('linkText').onclick=e=>e.target.select();
  document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-copy-lesson')){
+   const target=b.getAttribute('data-copy-lesson');
+   if(target!=='new'&&!(/^[1-9]\d{0,2}$/.test(target)&&Number(target)<=144))return;
+   const url=location.origin+location.pathname+'?ph='+target+'#'+identity;
+   const label=target==='new'?'复制新编目录链接':'复制本篇链接';
+   const fallback=()=>{
+    copyFallback(url);
+    by('linkManual').scrollIntoView({block:'center'});
+    by('hideLink').onclick=()=>{by('linkManual').hidden=true;(b.isConnected?b:share).focus()};
+   };
+   if(!navigator.clipboard?.writeText){fallback();return}
+   try{
+    navigator.clipboard.writeText(url).then(()=>{
+     by('linkManual').hidden=true;
+     b.textContent='已复制整库直达链接';
+     setTimeout(()=>{if(b.isConnected)b.textContent=label},2100);
+    },fallback);
+   }catch{fallback()}
+   return;
+  }
   if(b.id==='webMore'){
    const on=by('tabs').classList.toggle('expanded');
    b.setAttribute('aria-expanded',String(on));b.textContent=on?'收起':'更多'
@@ -4151,6 +4200,9 @@ async function boot(){
   await readScript('catalog');
   if(!by('out')?.firstElementChild)throw Error('init');
   delete window.__library;wire();card.hidden=true;app.hidden=false;
+  // The catalogue is visible before the initial scroll, including in the inline build.
+  const route=new URLSearchParams(location.search).get('ph');
+  if(route&&typeof openPhilosophyRoute==='function')openPhilosophyRoute(route);
  }catch(e){
   if(e.name==='OperationError')problem('分享链接无法打开','请确认链接完整，或让分享人重新发送最新链接。',true,true);
   else problem('暂时没有加载完成','请检查网络后重试。若在聊天软件中打开，也可以复制完整链接到系统浏览器。')
