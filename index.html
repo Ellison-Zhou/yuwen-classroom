@@ -1101,6 +1101,118 @@ body{padding:0;background:white}
  .dpNotes tr{break-inside:avoid}
  .dpNotes thead{display:table-header-group}
 }
+
+.pwSeed b>span{display:inline-block;margin-right:.75em;padding:2px 6px;color:#714b1b;background:#f1e6d0;border-radius:4px;vertical-align:.08em;font:650 .76em/1.6 system-ui,sans-serif}
+.pwClass{margin:7px 0 11px;background:#f1f6f2;color:#28483e;border-left:3px solid #548775;border-radius:0 7px 7px 0;padding:0 16px;line-height:1.8;overflow-wrap:anywhere}
+.pwClass>summary{padding:10px 0;color:#18594c;font-weight:650;cursor:pointer;line-height:1.65}
+.pwClassRefs{font-size:.88em;line-height:1.8;margin-top:5px}.pwClassRefs a{color:#18594c;overflow-wrap:anywhere}
+.pwClass>summary:focus-visible{outline:2px solid #296558;outline-offset:2px}
+.pwClass>p{margin:.1em 0 .3em}
+.pwClass>small{display:block;font-size:.86em;line-height:1.6;color:#4c695c}
+.pwClass>p.pwReread{margin-top:8px;padding:7px 0 12px;border-top:1px solid #cfdfd4}
+.pwClass>p.pwReread strong{font-size:.89em;color:#215e4f}
+@media (max-width:630px){.pwClass{padding:0 11px}.pwSeed b>span{margin-right:.45em}}
+@media print{
+ .pwSheets .pwClass{background:none;font-size:10pt;break-inside:avoid;margin:3pt 0;padding:3pt 6pt;line-height:1.55;color:#172b26}
+ .pwSheets .pwClass>p.pwReread{padding:2pt 0 0;margin:3pt 0 0}
+ .pwSheets .pwClass>small{font-size:9pt}
+}
+.duDirectory,.duCard{scroll-margin-top:14px}
+.duIntro,.duCard{margin:12px 0;background:#fff;border:1px solid #d5e0db;border-radius:12px;overflow-wrap:anywhere;color:#203f40}
+.duIntro{padding:18px 21px;background:#f6faf8}
+.duIntro h2,.duIntro p,.duBoard h3{margin:0}
+.duIntro h2{font:700 22px/1.5 "Songti SC",STSong,serif;color:#183f3d}
+.duIntro h2 small{font:600 14px/1.5 system-ui;margin-left:.35em;color:#397363}
+.duIntro p{font-size:14px;color:#455f59;line-height:1.8;margin:6px 0 12px}
+.duChips,.duTools{display:flex;flex-wrap:wrap;gap:6px}
+.duChips button,.duTools button,.duOne button{font-size:14px;padding:6px 11px;min-height:36px;white-space:normal;line-height:1.5}
+.duChips button[aria-pressed=true]{background:#155b4e;border-color:#155b4e;color:white}
+.duChips span{opacity:.86;font-size:.9em}
+.duCard>summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:auto;gap:3px 13px;align-items:center;cursor:pointer;padding:16px 20px;min-height:44px;border-radius:11px}
+.duCard>summary::-webkit-details-marker{display:none}
+.duCard>summary>*{grid-column:1}
+.duCard>summary::after{grid-column:2;grid-row:1/5;align-self:center;justify-self:center;display:flex;align-items:center;justify-content:center;width:27px;height:27px;border-radius:50%;background:#ebf3f0;color:#176554;font:500 18px/1 system-ui;content:'＋'}
+.duCard[open]>summary::after{content:'−';color:white;background:#176554}
+.duCard[open]>summary{background:#f5f9f7;border-radius:11px 11px 0 0;border-bottom:1px solid #e1eae6}
+.duCard[open]{border-color:#7da898}
+.duTag,.duBooks{font-size:14px;line-height:1.7;color:#2a6957}
+.duTag{color:#85542d;font-weight:600;letter-spacing:.035em;font-size:13px}
+.duCard>summary>strong{font:700 19px/1.55 "Songti SC",STSong,serif}
+.duPrompt{display:block;font-size:16px;font-weight:450;line-height:1.72;color:#263d45;margin:5px 0 0}
+.duInner{padding:15px 20px}
+.duGrid,.duAnswer{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:12px}
+.duOne,.duAnswer section{min-width:0;color:#213f43;padding:13px 15px;border:1px solid #dce9e3;border-radius:9px;line-height:1.8;font-size:1em}
+.duOne{display:flex;flex-direction:column;align-items:start;background:#fff}
+.duOne h4,.duAnswer h4{margin:0;line-height:1.6;font-size:1em;color:#23584e}
+.duOne span{display:block;font-size:.82em;color:#526e68;margin:2px 0 8px}
+.duOne q{quotes:"“" "”" "‘" "’";display:block;padding-left:11px;border-left:3px solid #ca9b64;font:650 1.12em/1.66 "Songti SC",STSong,serif;color:#734623}
+.duOne p{margin:.55em 0 .8em}
+.duOne button{margin-top:auto;color:#164d46;background:#edf5f0}
+.duAnswer section{background:#f1f6f3}
+.duAnswer p{margin:7px 0 0;line-height:1.9}
+.duHint,.dpCompare>.duHint{color:#534733;border-left:3px solid #b98146;background:#fcf8ed;margin:13px 0;padding:9px 13px;line-height:1.8;font-size:.97em}
+.duHint b{color:#7e4b20;margin-right:.75em;font-size:.93em}
+.dpCompare .duFrom{margin-right:7px;margin-bottom:7px;background:#1d6453;color:#fff}
+.duReveal{margin:.5em 0}
+.duReveal>summary{cursor:pointer;color:#1a574a;padding:10px 12px;border-radius:7px;background:#edf5f1;line-height:1.65}
+.duReveal[open]>summary{color:#124e45;background:#e1f0e9}
+.duBoard .duBooks{font-size:.95em}
+.duBoard h3{font:700 1.25em/1.65 "Songti SC",STSong,serif;color:#1d3d42;margin:12px 0 22px}
+.duBoard .duGrid,.duBoard .duAnswer{grid-template-columns:repeat(auto-fit,minmax(min(17em,100%),1fr))}
+.duBoard .duOne,.duBoard .duAnswer section{padding:.62em}
+.duBoard *{overflow-wrap:anywhere}
+@media screen and (min-width:850px){
+ .duCard>summary{grid-template-columns:minmax(220px,.98fr) minmax(280px,1.38fr) 28px;gap:2px 24px}
+ .duCard>summary>.duPrompt{grid-column:2;grid-row:1/4;margin-top:0}
+ .duCard>summary::after{grid-column:3;grid-row:1/4}
+}
+@media screen and (max-width:720px){
+ .duIntro,.duInner,.duCard>summary{padding:12px}
+ .duGrid,.duAnswer{grid-template-columns:1fr;gap:9px}
+ .duCard>summary{gap:2px 6px}
+ .duCard>summary>strong{font-size:17px}
+ .duPrompt{font-size:15.5px}
+ .duTag{font-size:12px}
+ .duOne,.duAnswer section{padding:10px 12px}
+ .duIntro .line{display:block}
+ .duIntro .duTools{margin-top:9px}
+ .duTools,.duChips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .duChips button,.duTools button{font-size:13px;padding:7px 2px;min-width:0;min-height:38px}
+ .duChips button:first-child,.duTools button:last-child:nth-child(odd){grid-column:1/-1}
+ .duCard .duBooks{font-size:13.5px}
+ .duOne q{font-size:1.05em}
+ .duBoard h3,.duBoard .duGrid,.duBoard .duAnswer{font-size:1em}
+ .duBoard .duGrid,.duBoard .duAnswer{grid-template-columns:1fr}
+ .duBoard .duOne,.duBoard .duAnswer section{padding:.5em}
+ .phSwitch>.flex{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .phSwitch>.flex>button{margin:0;font-size:13px;min-height:38px;padding:5px 2px}
+ .dpCompare .duFrom,.dpCompare>.dpJump{display:block;width:100%;margin-right:0;min-height:38px}
+}
+.duSheet{font:11pt/1.6 "Songti SC",STSong,serif;color:#1c3230}
+.duSheet>header{display:flex;justify-content:space-between;align-items:center;border-bottom:1pt solid #376753;padding:1pt 0 5pt;font:10pt/1.6 system-ui,sans-serif}
+.duSheet h2{margin:10pt 0 5pt;font-size:15pt}
+.duSheet .duPrompt{font-size:12pt;line-height:1.55;margin:6pt 0}
+.duSheet .duAnswer,.duSheet .duGrid{grid-template-columns:1fr 1fr;gap:8pt;margin:8pt 0}
+.duSheet .duAnswer section,.duSheet .duOne{padding:5pt 7pt;border-color:#bfcfc8;border-radius:3pt;font:10pt/1.6 "Songti SC",STSong,serif;background:#fff}
+.duSheet .duOne h4,.duSheet .duAnswer h4{font-size:10.5pt;margin:0}
+.duSheet .duOne span{font-size:9pt;margin:0 0 3pt}
+.duSheet .duOne p,.duSheet .duAnswer p{margin:4pt 0 0;font:10.5pt/1.62 "Songti SC",STSong,serif}
+.duSheet .duOne q{font-size:11pt}
+.duSheet .duHint{font:10.5pt/1.7 "Songti SC",STSong,serif;padding:4pt 6pt;margin:6pt 0}
+.duPen{margin:14pt 0 0;break-inside:avoid}
+.duPen b{font-size:11pt}
+.duPen>div{height:29pt;border-bottom:1px dotted #aab5b0}
+@media print{
+ .duSheet{break-after:page;page-break-after:always;overflow-wrap:anywhere}
+ .duSheet:last-child{break-after:auto;page-break-after:auto}
+ .duSheet .duOne,.duSheet .duAnswer section,.duSheet .duHint{break-inside:avoid}
+ .duSheet .duOne,.duSheet .duAnswer section{display:block}
+}
+.duFooter{display:flex;justify-content:end;margin-top:8px}
+.duFooter button{font-size:14px;min-height:35px;color:#23584e;background:transparent;border-color:transparent}
+.duFooter button:hover{text-decoration:underline}
+.duIntro h2:focus-visible{outline:none}
+@media print{.duSheets{display:block}}
 @media screen and (max-width:480px){
  #phLesson>.line:first-child{gap:10px}
  #phLesson>.line:first-child h3{margin:0;width:100%;font-size:19px}
@@ -1950,6 +2062,7 @@ function stdIntro(){
 }
 const phCards=db.philosophy;
 let phMode=false,phPrint=null,phBack=0;
+let duoMode=false,duoTopic='',duoFocus=0,duoReturn=null;
 const phNo=p=>String(p.num).padStart(3,'0');
 const phTag=p=>p.num?'课件 '+phNo(p)+' · 第 '+p.page+' 页':'活动单元 · 补充设计';
 const phWhere=p=>p.num?'蒋俊秋《语文课与哲学思考分享》 · '+phTag(p):'活动单元 · 补充设计，情境为自拟';
@@ -1963,10 +2076,10 @@ function phMethod(){
  '<h3>文本 → 问题 → 哲学 → 回文本 → 表达</h3><p>先用 1 分钟圈出有张力的字句，再用 1 分钟提出两种可能的解释。读完小故事，请学生用 1–2 分钟在文中找支持或限制自己看法的证据，最后用一句话说明观点发生了什么变化。回到课堂时只选一个切口，始终追问“你的依据是哪一句？”</p>'+
  '<p>试以《沁园春·长沙》为例。先比较“击”与“飞”、“翔”与“游”，再看意象怎样构成意境。由“竞自由”追问青春的选择，回到“中流击水”说明选择怎样变成行动。'+open(1,'看完整示范 →')+'</p></div>'+
  '<div><h3>群文讨论 · 青春怎样成为自己的选择？</h3><p>每组从一篇课文找一句证据，说明人物有哪些选择、受什么限制、愿意付出什么代价。互换证据后，尝试修正原有结论。</p><div class="phGroup">'+open(3,'红烛 · 奉献与自我实现')+open(40,'庖丁解牛 · 规律与自由')+open(58,'变形记 · 用处与人的价值')+open(105,'玩偶之家 · 爱与平等')+'</div>'+
- '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。《哦，香雪》至《鸿门宴》共 38 篇由 DeepSeek 网页版开启深度思考重写。自《窦娥冤》起的 90 篇由豆包网页版使用「工作 · 深度」模式重写。以上篇目均经校订。欢迎提出有文本依据的不同理解。</p></div></div></details>'
+ '<p>按课件第 2–9、156–157 页整理。讨论时练习分析质疑、比较解释与有据表达。故事中有寓言、思想实验、观点和传说，只用来打开问题。原问和回归追问据课件整理。必修上册前六篇据《哲学故事与解析》修订。新编详讲共 128 篇。其中 38 篇初稿由 DeepSeek 网页版开启深度思考重写，90 篇初稿由豆包网页版使用「工作 · 深度」模式重写。各篇均经核对、改写和补充。欢迎提出有文本依据的不同理解。</p></div></div></details>'
 }
 function phSwitch(){
- return '<div class="phSwitch"><div class="flex"><button data-phmode="0" aria-pressed="'+(!phMode&&!mqMode)+'">课文与考点</button><button data-phmode="1" aria-pressed="'+phMode+'">哲学思辨</button><button data-phmode="2" aria-pressed="'+mqMode+'">名家点睛</button></div><small>140 篇课文与整本书　·　4 个活动单元</small></div>'+(mqMode?'<p class="mqHint">按篇名、作者、出处或引语查找。点“投屏赏读”先读引语，再展开收束语。标为“对读”的引语用来比较阅读，收束语为备课补写。部分来源为转引，联网可核对。</p>':phMethod())
+ return '<div class="phSwitch"><div class="flex"><button data-phmode="0" aria-pressed="'+(!phMode&&!mqMode)+'">课文与考点</button><button data-phmode="1" aria-pressed="'+(phMode&&!duoMode)+'">哲学思辨</button>'+(duoList.length?'<button type="button" data-phmode="3" aria-pressed="'+duoMode+'">双篇对读 · '+duoList.length+' 组</button>':'')+'<button data-phmode="2" aria-pressed="'+mqMode+'">名家点睛</button></div><small>140 篇课文与整本书　·　4 个活动单元</small></div>'+(mqMode?'<p class="mqHint">按篇名、作者、出处或引语查找。点“投屏赏读”先读引语，再展开收束语。标为“对读”的引语用来比较阅读，收束语为备课补写。部分来源为转引，联网可核对。</p>':phMethod())
 }
 function phIndex(found){
  return '<div class="dpIndexLead"><div><b>'+(needle==='新编详讲'?'新编详讲 · '+found.length+' 篇':'故事详讲与课文对读')+'</b><p>每篇都可从故事、深入分析、课文细读和对读四处进入。课堂快讲可选故事下方的简版。</p></div><div class="dpPicks"><button type="button" data-copy-lesson="new" aria-live="polite" title="打开时显示已重写的篇目，也可浏览全库">复制新编目录链接</button><button data-phnew aria-pressed="'+(needle==='新编详讲')+'">'+(needle==='新编详讲'?'查看全部篇目':'新编详讲 · 128 篇')+'</button><button data-phsix aria-pressed="'+(needle==='六篇修订')+'">'+(needle==='六篇修订'?'查看全部篇目':'必修上册 · 六篇修订')+'</button>'+(needle==='新编详讲'?[...new Set([found[0],...found.slice(-2)])].filter(Boolean).map(c=>'<button data-phjump="'+(c.num-1)+'">《'+esc(dpInner(phCards[c.num-1].book))+'》</button>').join(''):needle==='六篇修订'?phCards.slice(0,6).map((t,i)=>'<button data-phjump="'+i+'">《'+esc(t.book)+'》</button>').join(''):'<button data-phjump="6">《哦，香雪》</button><button data-phjump="31">《我与地坛》</button><button data-phjump="32">《赤壁赋》</button>')+'</div></div><div class="line dirHead"><b>'+found.length+' 个教材条目 · '+found.length+' 则详讲 · 逐篇附对读题</b><div class="flex"><button data-phprint="student">打印筛选结果 · 学生版</button><button data-phprint="teacher">打印教师版</button></div></div>'+
@@ -2032,7 +2145,7 @@ function phBody(p,show=false,student=false,stage=false){
   const tag=p.num===1?'课堂示范 · 炼字与青春的选择':p.renewed?'课堂追问与参考回答':'教材内追问';
   a+=disclose(tag,'<div class="phExtra">'+p.extra.map(([v,r])=>'<b>'+esc(v)+'</b>'+(student?'<div class="phLines"></div>':show?'<p>'+esc(r)+'</p>':disclose('看参考回答','<p>'+esc(r)+'</p>'))).join('')+'</div>')
  }
- a+='<div class="dpCompare">'+q('04','对读《'+mate+'》'+(p.renewed?phPrintPage(phCards[d.partner]):''),d.pairQ)+response('对读分析 · 两篇各用一处证据',line('参考思路',d.pairA),false)+(!stage&&!show?'<button class="dpJump" data-dpnext="'+d.partner+'">读《'+esc(mate)+'》的哲学故事 →</button>':'')+'</div>';
+ a+='<div class="dpCompare">'+q('04','对读《'+mate+'》'+(p.renewed?phPrintPage(phCards[d.partner]):''),d.pairQ)+(!show&&!stage?duoHint(phCards.indexOf(p)):'')+response('对读分析 · 两篇各用一处证据',line('参考思路',d.pairA),false)+(!stage&&!show?duoLessonButton(phCards.indexOf(p))+'<button class="dpJump" data-dpnext="'+d.partner+'">读《'+esc(mate)+'》的哲学故事 →</button>':'')+'</div>';
  return a
 }
 function phFoot(p){
@@ -2098,16 +2211,146 @@ function phStage(i){
  dlg.innerHTML='<div class="line stagehead"><b>'+esc(p.book)+'　·　'+esc(p.topic)+'</b><div class="flex"><button data-zoom="-1">缩小</button><button data-zoom="1">放大</button><button class="prim" data-close>退出投屏</button></div></div><section class="stagebody phBoard">'+phBody(p,false,false,true)+phFoot(p)+'<details class="phFold"><summary>名家点睛 · 课末赏读</summary>'+mqBoard(i)+'</details></section>';
  dlg.showModal();dlg.scrollTop=0
 }
+// All entries use the published pair question and its two separately edited readings.
+const duoList=phCards.filter(p=>p.duo).map(p=>p.duo).sort((a,b)=>a.n-b.n);
+const duoByID=new Map(duoList.map(x=>[x.n,x]));
+const duoByLesson=new Map(duoList.flatMap(x=>[[x.i,x],[x.j,x]]));
+const duoSearch=new Map(duoList.map(x=>[x.n,clean([x.title,x.topic,x.focus,...x.terms,db.deep[x.i].pairQ,...[x.i,x.j].flatMap(i=>[levels[i],phCards[i].topic,phStoryTitle(phCards[i]),phCards[i].question,phCards[i].ask,db.deep[i].pairA,db.deep[i].question])].join('|'))]));
+const duoNames=x=>[x.i,x.j].map(i=>'《'+dpInner(levels[i])+'》');
+const duoNo=x=>String(x.n).padStart(2,'0');
+const duoLoc=i=>{
+ const b=levels[i],r=db.book[b];
+ if(i===22)return '《乡土中国》· 差序格局';
+ if(i===61)return '《红楼梦》· 第二十三回';
+ if(i===34)return '《劝学》例句 · '+db.book['劝学'][0]+'第'+db.book['劝学'][2]+'页起';
+ return r[0]+'第'+r[2]+'页起'
+};
+function duoLessonButton(i){
+ const x=duoByLesson.get(i); if(!x)return '';
+ return '<button class="dpJump duFrom" type="button" data-duoopen="'+x.n+'">并排看两篇的依据和回答</button>'
+}
+function duoHint(i){
+ const x=duoByLesson.get(i);if(!x)return '';
+ return '<p class="duHint"><b>读题提示</b>'+esc(x.focus)+'</p>'
+}
+const duoSource=(x,k)=>'<span>'+esc(duoLoc(k?x.j:x.i))+'</span><q>'+esc(x.terms[k])+'</q>';
+function duoOne(x,k,mode){
+ const i=k?x.j:x.i,p=phCards[i],n=duoNames(x)[k];
+ return '<section class="duOne"><h4>'+esc(n)+'</h4>'+duoSource(x,k)+'<p>'+esc(p.ask)+'</p>'+
+ (mode==='list'?'<button type="button" data-phjump="'+i+'" aria-label="详读'+esc(n)+'的课堂故事与解析">读这篇的哲学详讲 →</button>':'')+'</section>'
+}
+function duoAnswers(x){
+ const names=duoNames(x);
+ return '<div class="duAnswer">'+[x.i,x.j].map((i,k)=>'<section><h4>从'+esc(names[k])+'读起</h4><p>'+esc(db.deep[i].pairA)+'</p></section>').join('')+'</div>'
+}
+function duoBody(x,mode){
+ const lect=mode==='teacher',student=mode==='student',project=mode==='stage';
+ const evidence='<div class="duGrid">'+duoOne(x,0,mode)+duoOne(x,1,mode)+'</div><p class="duHint"><b>读题提示</b>'+esc(x.focus)+'</p>';
+ const feedback=student?'':duoAnswers(x);
+ let s=project?'<details class="duReveal"><summary>看两处原文与读题提示</summary>'+evidence+'</details>':evidence;
+ if(student){
+  for(const [title,n] of [['各补一处原文，写出两篇的不同之处',4],['听完同伴的意见，写下你的判断和适用条件',4]])s+='<section class="duPen"><b>'+title+'</b>'+'<div></div>'.repeat(n)+'</section>'
+ }else if(lect){
+  s+=feedback;
+ }else{
+  s+='<details class="duReveal duThink"><summary>展开两种参考思路</summary>'+feedback+'</details>'
+ }
+ return s
+}
+function duoRow(x){
+ const names=duoNames(x),id='duSet'+x.n;
+ return '<details class="duCard" id="'+id+'"'+(x.n===duoFocus?' open':'')+'><summary><span class="duTag">'+duoNo(x)+'　'+esc(x.topic)+'</span><strong>'+esc(x.title)+'</strong><span class="duBooks">'+esc(names[0])+' × '+esc(names[1])+'</span><span class="duPrompt">'+esc(db.deep[x.i].pairQ)+'</span></summary>'+
+ '<div class="duInner"><div class="duTools screen">'+
+ '<button type="button" class="prim" data-duoboard="'+x.n+'">投屏对读</button>'+
+ '<button type="button" data-duoprint="student" data-duoid="'+x.n+'">打印学生题单</button>'+
+ '<button type="button" data-duoprint="teacher" data-duoid="'+x.n+'">打印教师讲义</button>'+
+ duoShareButton('pair'+x.n,'复制本组链接')+'</div>'+duoBody(x,'list')+'<div class="duFooter screen"><button type="button" data-duotop>回到对读目录 ↑</button></div></div></details>'
+}
+function duoShareButton(key,name){
+ return '<button type="button" data-copy-lesson="'+key+'" aria-live="polite" title="可直达对读页，收件人也能浏览整座检索库">'+name+'</button>'
+}
+function duoFiltered(ignoreTopic=false){
+ const terms=needle.trim().split(/\s+/).map(clean).filter(Boolean),candidates=new Set(stdFind(true).map(c=>c.num-1));
+ return duoList.filter(x=>(ignoreTopic||!duoTopic||x.topic===duoTopic)&&(candidates.has(x.i)||candidates.has(x.j))&&terms.every(k=>duoSearch.get(x.n).includes(k)))
+}
+function duoIndex(){
+ const all=duoFiltered(true),found=all.filter(x=>!duoTopic||x.topic===duoTopic);
+ const topics=['',...new Set(duoList.map(x=>x.topic))];
+ const pick=topics.map(t=>'<button type="button" data-duotopic="'+esc(t)+'" aria-pressed="'+(t===duoTopic)+'">'+esc(t||'全部主题')+' <span>'+(t?all.filter(x=>x.topic===t).length:all.length)+'</span></button>').join('');
+ const buttons='<button type="button" data-duoseek>按篇名查找</button>'+(found.length>1?'<button data-duoprint="student">学生题单 · '+found.length+' 组</button><button data-duoprint="teacher">教师讲义 · '+found.length+' 组</button>':'');
+ const note='两篇各找一处依据，再展开参考思路。搜索时可用空格隔开两个篇名。筛选册次和课标时，只要其中一篇符合条件就会显示。'+(duoList.length<72?'目前只收录两篇都已修订的组合。':'');
+ return '<section class="duDirectory"><div class="duIntro"><div class="line"><h2>双篇对读 <small aria-live="polite">'+found.length+' 组</small></h2><div class="duTools screen">'+duoShareButton('pairs','复制对读目录链接')+buttons+'</div></div><p>'+note+'</p><div class="duChips screen" role="group" aria-label="按对读主题筛选">'+pick+'</div></div>'+
+ (found.length?found.map(duoRow).join(''):'<div class="empty">没有符合条件的对读组。<button type="button" data-stdreset="1">清除筛选</button></div>')+'</section>'
+}
+function duoRemember(){
+ return [...document.querySelectorAll('#shelfArea .duCard[open]')].map(c=>[c.id,!!c.querySelector('.duThink[open]')])
+}
+function duoRecall(){
+ for(const [id,answer]of duoReturn||[]){
+  const box=$(id);if(!box)continue;box.open=true;box.querySelector('.duThink').open=answer
+ }
+ duoReturn=null
+}
+function duoOpen(id){
+ if(id&&!duoByID.has(id))return;
+ taskFilter=dimFilter=kindFilter=shelf=needle=duoTopic='';
+ duoMode=phMode=true;mqMode=false;duoFocus=id;duoReturn=null;phBack=0;
+ nav(6);
+ const row=id?$('duSet'+id):document.querySelector('.duDirectory');
+ if(row){
+  const head=id?row.querySelector('summary'):row.querySelector('h2');
+  if(head){head.setAttribute('tabindex',id?'0':'-1');head.focus({preventScroll:true})}
+  row.scrollIntoView({block:'start'})
+ }
+}
+function duoBoard(x){
+ const dlg=$('stage');
+ dlg.innerHTML='<div class="line stagehead"><b>双篇对读 · '+duoNo(x)+'</b><div class="flex"><button data-zoom="-1">缩小</button><button data-zoom="1">放大</button><button class="prim" data-close>退出投屏</button></div></div>'+
+ '<section class="stagebody phBoard duBoard"><p class="duBooks">'+esc(duoNames(x).join(' × '))+'</p><h3>'+esc(db.deep[x.i].pairQ)+'</h3>'+duoBody(x,'stage')+'</section>';
+ dlg.showModal();dlg.scrollTop=0
+}
+function duoPaper(x,mode){
+ const t=mode==='teacher';
+ return '<section class="duSheet"><header><b>高中语文 · 双篇对读 '+duoNo(x)+'　/　'+esc(x.topic)+'</b><span>'+(t?'教师讲义':'班级 __________　姓名 __________')+'</span></header>'+
+ '<h2>'+esc(x.title)+'</h2><p class="duPrompt">'+esc(db.deep[x.i].pairQ)+'</p>'+duoBody(x,mode)+'</section>'
+}
+function duoPrint(mode,id){
+ const list=id?[duoByID.get(id)].filter(Boolean):duoFiltered();
+ if(!list.length||!['teacher','student'].includes(mode)||list.length>12&&!confirm('准备打印 '+list.length+' 组对读材料，是否继续？'))return;
+ phPrint={top:window.scrollY,open:[...document.querySelectorAll('#out details')].map(el=>el.open)};
+ $('out').innerHTML='<div class="duSheets">'+list.map(x=>duoPaper(x,mode)).join('')+'</div>';window.print()
+}
+function duoClick(v){
+ if('duoseek'in v){const field=$("seek");field.scrollIntoView({block:"center"});field.focus({preventScroll:true})}
+ else if('duotop'in v){const head=document.querySelector('.duDirectory');head.querySelector('[data-duoseek]').focus({preventScroll:true});head.scrollIntoView({block:'start'})}
+ else if('duotopic'in v){
+  duoTopic=v.duotopic;duoFocus=0;duoReturn=null;$('shelfArea').innerHTML=shelfResult();
+  const active=document.querySelector('.duChips button[aria-pressed=true]');if(active)active.focus({preventScroll:true})
+ }
+ else if('duoopen'in v)duoOpen(+v.duoopen);
+ else if('duoboard'in v){const x=duoByID.get(+v.duoboard);if(x)duoBoard(x)}
+ else if('duoprint'in v)duoPrint(v.duoprint,Number(v.duoid)||0);
+ else return false;
+ return true
+}
+
 function phClick(v,bt){
+ if(duoClick(v))return true;
+ if('phjump'in v&&duoMode&&view===6)duoReturn=duoRemember();
+ if('phnew'in v||'phsix'in v){duoMode=false;duoReturn=null;duoFocus=0;duoTopic=''}
+ 
  if('phnew'in v){taskFilter=dimFilter=kindFilter=shelf='';needle=needle==='新编详讲'?'':'新编详讲';render()}
  else if('phsix'in v){taskFilter=dimFilter=kindFilter=shelf='';needle=needle==='六篇修订'?'':'六篇修订';render()}
- else if('phmode'in v){phMode=v.phmode==='1';mqMode=v.phmode==='2';render()}
+ else if('phmode'in v){
+  if(v.phmode==='3'||v.phmode!=='1'&&phMode){if(['新编详讲','六篇修订'].includes(needle))needle=''}
+  duoReturn=null;duoFocus=0;duoTopic='';duoMode=v.phmode==='3';phMode=duoMode||v.phmode==='1';mqMode=v.phmode==='2';render()
+ }
  else if('phjump'in v||'dpnext'in v){if('phjump'in v)phBack=window.scrollY;bookGo(+('phjump'in v?v.phjump:v.dpnext));const area=$('phLesson');area?.querySelectorAll?.('.phPrimary').forEach(el=>el.open=true);if(!('dpmatch'in v&&dpLocate(area,v.dpmatch)))area?.scrollIntoView({block:'start'})}
  else if('dpsection'in v){
    const host=bt.closest('#phInner');
    const q=host?.querySelectorAll('.phQ')[+v.dpsection];
    if(q){
-    const sect=q.nextElementSibling;
+    let sect=q.nextElementSibling;if(sect?.classList?.contains('duHint'))sect=sect.nextElementSibling;
     if(sect?.tagName==='DETAILS')sect.open=true;
     q.setAttribute('tabindex','-1');
     q.focus({preventScroll:true});q.scrollIntoView({block:'start'})
@@ -2116,7 +2359,7 @@ function phClick(v,bt){
  else if('phstage'in v)phStage(+v.phstage);
  else if('phprint'in v)phPrintNow(v.phi,v.phprint==='student');
  else if('phalt'in v){const show=bt.textContent==='展开全部讲解';document.querySelectorAll('#phInner details').forEach(el=>el.open=show);bt.textContent=show?'收起讲解':'展开全部讲解'}
- else if('phhome'in v){nav(6);window.scrollTo(0,phBack)}
+ else if('phhome'in v){nav(6);if(duoMode)duoRecall();window.scrollTo(0,phBack)}
  else return false;
  return true
 }
@@ -2186,18 +2429,19 @@ function mqClick(v,bt){
 }
 
 const indexTerms=SL.map((c,i)=>clean([levels[i],phTopics(phCards[i]),...c.f,c.q,...c.a,cnLabel(c),...Array.from(c.z,k=>S.dims[k][0]),c.typ,c.rec?'推荐背诵'+c.rec[0]:''].join('|')));
-function stdFind(){
- const q=needle.trim().split(/\s+/).filter(Boolean).map(clean);
+function stdFind(filtersOnly=false){
+ const q=filtersOnly===true?[]:needle.trim().split(/\s+/).filter(Boolean).map(clean);
  return SL.filter((c,i)=>(!shelf||db.book[levels[i]][0]===shelf)&&(!taskFilter||c.group===Number(taskFilter))&&(!dimFilter||c.z.includes(dimFilter))&&(!kindFilter||(kindFilter==='rec'?!!c.rec:kindFilter==='parts'?isSpecial(c):kindFilter==='real'?stats[i].a>0:kindFilter==='practice'?stats[i].a===0:c.typ===kindFilter))&&q.every(w=>mqMode?mqTerms[i].includes(mqClean(w)):indexTerms[i].includes(w)))
 }
 function choice(id,label,state,pairs){
  return '<select id="'+id+'" aria-label="'+label+'"><option value="">'+label+'</option>'+pairs.map(([k,v])=>'<option value="'+esc(k)+'"'+(String(k)===state?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select>'
 }
 function home(){
- return '<section class="home"><div class="line"><div><h2>按课文备课</h2><p class="muted">点篇名看考点、哲学思辨、名家点睛、作文素材与历年真题。可按册次和学习任务群筛选。</p></div><div class="webSearch"><input id="seek" aria-label="搜索篇名、考点、哲学思辨或名家引语" type="search" value="'+esc(needle)+'" placeholder="'+(mqMode?'搜作者、引语、篇名或出处':'搜篇名、考点、故事或追问')+'"><button type="button" id="webFilter" aria-controls="filterOptions" aria-expanded="'+!!(taskFilter||dimFilter||kindFilter)+'" class="'+(taskFilter||dimFilter||kindFilter?'on':'')+'">'+(taskFilter||dimFilter||kindFilter?'收起':'筛选')+'</button></div></div><div class="flex shelfselect">'+['',...shelfBooks].map((b,i)=>'<button class="'+(shelf===b?'chosen':'')+'" data-shelf="'+i+'">'+(b||'全部五册')+'</button>').join('')+'</div>'+
+ return '<section class="home"><div class="line"><div><h2>按课文备课</h2><p class="muted">点篇名看考点、哲学思辨、名家点睛、作文素材与历年真题。可按册次和学习任务群筛选。</p></div><div class="webSearch"><input id="seek" aria-label="搜索篇名、考点、哲学思辨或名家引语" type="search" value="'+esc(needle)+'" placeholder="'+(duoMode?'搜两篇篇名、对读问题或原文短语':mqMode?'搜作者、引语、篇名或出处':'搜篇名、考点、故事或追问')+'"><button type="button" id="webFilter" aria-controls="filterOptions" aria-expanded="'+!!(taskFilter||dimFilter||kindFilter)+'" class="'+(taskFilter||dimFilter||kindFilter?'on':'')+'">'+(taskFilter||dimFilter||kindFilter?'收起':'筛选')+'</button></div></div><div class="flex shelfselect">'+['',...shelfBooks].map((b,i)=>'<button class="'+(shelf===b?'chosen':'')+'" data-shelf="'+i+'">'+(b||'全部五册')+'</button>').join('')+'</div>'+
  '<div id="filterOptions" class="stdFilters'+(taskFilter||dimFilter||kindFilter?' expanded':'')+'">'+choice('taskPick','全部学习任务群',taskFilter,S.groups.slice(1).map((v,i)=>[i+1,'群 '+(i+1)+' · '+v]))+choice('dimPick','全部核心素养',dimFilter,Object.entries(S.dims).map(([k,v])=>[k,v[0]]))+choice('kindPick','全部篇目与范围',kindFilter,[['rec','附录推荐背诵（含选段）'],['parts','选段与异名须核对'],['real','卷中直接涉及'],['practice','仅教学迁移'],['篇目','单篇课文与诵读'],['整本书','整本书阅读'],['专题活动','专题活动']])+'<button data-stdreset="1">清除筛选</button></div>'+phSwitch()+stdIntro()+'</section><div id="shelfArea">'+shelfResult()+'</div>'
 }
 function shelfResult(){
+ if(duoMode)return duoIndex();
  const found=stdFind();if(mqMode&&found.length)return mqIndex(found);if(phMode&&found.length)return phIndex(found);
  if(!found.length)return '<div class="empty">没有同时符合的课文。<button data-stdreset="1">清除筛选</button></div>';
  return '<div class="line dirHead"><b>'+found.length+' 个教材条目　·　'+found.length*3+' 个重点考点</b><button data-prguides="all">打印当前考点清单</button></div>'+shelfBooks.map(b=>{
@@ -2209,7 +2453,7 @@ function shelfResult(){
  }).join('')
 }
 function hookShelf(){
- const redraw=()=>{$('shelfArea').innerHTML=shelfResult()};
+ const redraw=()=>{duoFocus=0;$('shelfArea').innerHTML=shelfResult()};
  $('seek').addEventListener('input',ev=>{needle=ev.target.value;redraw()});
  $('taskPick').addEventListener('change',ev=>{taskFilter=ev.target.value;redraw()});
  $('dimPick').addEventListener('change',ev=>{dimFilter=ev.target.value;redraw()});
@@ -2230,7 +2474,7 @@ function memoryFor(c){
 function stdCard(b){
  const i=levels.indexOf(b),c=SL[i],x=stats[i],g=S.items[c.cl];
  let buckets=['直接设问','引文或选项','默写定位'].map(n=>[n,db.rows.filter(r=>r.r.includes(b)&&r.rel===n).length]).filter(e=>e[1]>0);
- return '<section class="stdLesson"><div class="line"><div><small>'+esc(pos(b))+'</small><h2>'+esc(b)+'</h2></div><div class="flex stdBtns">'+(mqMode?'<button data-phhome>‹ 名家点睛目录</button>':phMode?'<button data-phhome>‹ 哲思目录</button>':'<button data-view="6">‹ 课文目录</button>')+'<button data-phsee>哲学思辨 ↓</button><button data-mqsee>名家点睛 ↓</button><button data-zwsee>作文素材 ↓</button><button data-stdcopy="'+i+'">复制备课卡</button><button data-prguides="'+i+'">打印本篇</button></div></div>'+
+ return '<section class="stdLesson"><div class="line"><div><small>'+esc(pos(b))+'</small><h2>'+esc(b)+'</h2></div><div class="flex stdBtns">'+(duoMode?'<button data-phhome>‹ 双篇对读</button>':mqMode?'<button data-phhome>‹ 名家点睛目录</button>':phMode?'<button data-phhome>‹ 哲思目录</button>':'<button data-view="6">‹ 课文目录</button>')+'<button data-phsee>哲学思辨 ↓</button><button data-mqsee>名家点睛 ↓</button><button data-zwsee>作文素材 ↓</button><button data-stdcopy="'+i+'">复制备课卡</button><button data-prguides="'+i+'">打印本篇</button></div></div>'+
  tagsFor(c)+'<p class="stdObjective">'+esc(g[1])+'</p><details class="basis"><summary>查看课标条目与学业质量依据 <small>2025 年修订版 · 第 '+g[0]+' 页</small></summary>'+refsFor(c)+'</details>'+
  '<div class="focusHead"><h3>重点考点</h3><small>依课标与教材整理</small></div>'+explanation(c)+
  '<div class="stdPrompt"><b>课堂设问 · 自拟</b><p>'+esc(c.q)+'</p></div><div class="cdInline screen">'+desk.addBtn('b'+i)+desk.planBtn('b'+i,'课文＋真题组课')+desk.planBtn('b'+i,'哲思对读组课','pair')+'<button data-hop="1">直达真题 ↓</button></div>'+memoryFor(c)+phLesson(i)+mqLesson(i)+zwLesson(i)+
@@ -2571,9 +2815,21 @@ const zwTags=u=>u.themes.map(t=>zt[t][0]).join(' · ');
 const zwNorm=s=>mqClean(s).replace(/[·•()（）/【】「」：]/g,'').replace(/ⅲ/g,'iii').replace(/ⅳ/g,'iv');
 const zwIndex=zu.map(u=>{let q=mqCards[u.i],r=zwRow(u.id);return zwNorm([u.book,zwTags(u),db.book[u.book][0],u.fact,u.point,zwListText(u),q.author,q.quote,q.work,zwSource(u.id),r.f,r.q,u.mode,phCards[u.i].topic].join('|'))});
 const pw=db.phWriting.cards,pwWays=db.phWriting.ways;
-const pwTitle=i=>phStoryTitle(phCards[i]);
+const pwTitle=i=>phCards[i].writingLink?.[0]||phStoryTitle(phCards[i]);
+const pwAttribution=i=>phCards[i].writingLink?.[1]||db.deep[i].source;
+const pwClassText=p=>p.story.slice(p.story.indexOf('】')+1);
+const pwRelatedTerms=i=>phCards[i].writingLink?[pwAttribution(i),phCards[i].story,db.deep[i].question]:[];
+function pwClass(i,mode){
+ const p=phCards[i],d=db.deep[i];if(!p.writingLink)return '';
+ const heading='课堂对照 · '+esc(phStoryTitle(p));
+ const refs=(mode==='paper')?'':[d.url?link(d.url,'故事延伸阅读'):'',...p.refs.map(([label,url])=>link(url,esc(label)))].filter(Boolean).join('　');
+ const body='<p>'+esc(pwClassText(p))+'</p><small>'+esc(d.source)+'</small>'+(refs?'<div class="pwClassRefs screen">'+refs+'</div>':'')+'<p class="pwReread"><strong>再追问</strong>　'+esc(d.question)+'</p>';
+ if(mode==='paper')return '<div class="pwClass"><b>'+heading+'</b>'+body+'</div>';
+ return '<details class="pwClass"><summary>'+heading+'</summary>'+body+'</details>'
+}
+const pwClassCopy=i=>phCards[i].writingLink?['课堂对照　'+phStoryTitle(phCards[i]),pwClassText(phCards[i]),db.deep[i].source,'再追问　'+db.deep[i].question]:[];
 const pwTags=i=>pw[i].themes.map(t=>zt[t][0]).join(' · ');
-const pwIndex=zu.map((u,i)=>zwNorm([u.book,db.book[u.book][0],pwTags(i),pwTitle(i),db.deep[i].source,phCards[i].topic,phCards[i].question,db.deep[i].question,...Object.values(pw[i]).slice(2),u.mode,u.fact,zwSource(u.id),zq[u.id].tip,zwRow(u.id).q].join('|')));
+const pwIndex=zu.map((u,i)=>zwNorm([u.book,db.book[u.book][0],pwTags(i),pwTitle(i),...pwRelatedTerms(i),db.deep[i].source,phCards[i].topic,phCards[i].question,db.deep[i].question,...Object.values(pw[i]).slice(2),u.mode,u.fact,zwSource(u.id),zq[u.id].tip,zwRow(u.id).q].join('|')));
 const pnDB=db.essayNotes||{};
 const pnSeq=a=>pnDB[a.code]||[];
 const pnTipPattern=/(?:【|〔|\[)?(?:学生)?可借鉴(?:的)?(?:写法|之处|方法|技巧|做法)?(?:】|〕|\])?[：:]\s*/;
@@ -2830,7 +3086,7 @@ function pwSwitch(){
  return '<div class="pwSwitch"><div class="pwTabs" role="group" aria-label="作文素材类型">'+one(false,'课文与名言')+one(true,'哲学故事与论证')+dsMenu()+wfMenu()+'</div><span>'+(zs.wf?'选专题，读原段，再换一个情境试写。参考示例默认收起。':zs.ds?'先读原文，点开段后点评看写法。投屏时可逐段揭示，也可打印含点评的讲义。':zs.phi?'从初步想法到进阶立意，读完示范段再看写法讲评。':'切换到哲学故事与论证，可对照同一道真题的另一种写法。')+'</span></div>'
 }
 function pwGuide(){
- return '<p>每则选两个主题，合计按教材条目去重。故事依据课文页的哲学详讲提炼，含原典转述、思想实验和课堂设想。哲学辨析及示范均为教学自拟，不能当作哲学家原话、考生原作或评分标准。叙事与应用文可将道理化为选择、动作和语气，写个人经历时请换用自己的材料。题名为内容简写，完整题面及文体要求见各卡。大作文按库内题目记录计数，本栏合并的选做题取一项示范。「真题解析与范文」逐项收录选做题与微写作。对应关系只供写作迁移，不计入考频。</p><div class="pwGuide">'+Object.entries(pwWays).map(([k,x])=>'<div><b>'+k+'</b> '+esc(x)+'</div>').join('')+'</div>'
+ return '<p>每则选两个主题，合计按教材条目去重。写作取材和哲学详讲围绕同一个问题，有时采用不同的情境。展开「课堂对照」可回看课上讲过的故事、出处和追问，试着换一个细节检验立意。哲学辨析及示范均为教学自拟，不能当作哲学家原话、考生原作或评分标准。叙事与应用文可将道理化为选择、动作和语气，写个人经历时请换用自己的材料。题名为内容简写，完整题面及文体要求见各卡。大作文按库内题目记录计数，本栏合并的选做题取一项示范。「真题解析与范文」逐项收录选做题与微写作。对应关系只供写作迁移，不计入考频。</p><div class="pwGuide">'+Object.entries(pwWays).map(([k,x])=>'<div><b>'+k+'</b> '+esc(x)+'</div>').join('')+'</div>'
 }
 function pwLead(found){
  let a='';
@@ -2848,9 +3104,9 @@ function pwCompare(items){
  if(items.length<2)return '';
  return '<div class="pwCompare"><b>同题异构 · '+items.length+' 条思路</b>'+items.map(u=>'<div><strong>'+esc(u.book)+' · '+pw[u.i].method+'</strong><span>'+esc(pw[u.i].point)+'</span></div>').join('')+'</div>'
 }
-function pwSeed(u,online){
+function pwSeed(u,online,mode="read"){
  const i=u.i,d=pw[i],o=db.deep[i];
- return '<div class="pwSeed"><b>'+esc(pwTitle(i))+'</b><p>'+esc(d.story)+'</p><small>'+esc(o.source)+(online&&o.url?'　'+link(o.url,'延伸阅读'):'')+'</small></div>'+
+ return '<div class="pwSeed"><b>'+(phCards[i].writingLink?'<span>写作取材</span>':'')+esc(pwTitle(i))+'</b><p>'+esc(d.story)+'</p><small>'+esc(pwAttribution(i))+(online&&o.url&&!phCards[i].writingLink?'　'+link(o.url,'延伸阅读'):'')+'</small></div>'+pwClass(i,mode)+
  '<div class="zwFact"><b>'+(phCards[i].num?'课文细节':'活动细节')+'</b><p>'+esc(u.fact)+'</p></div>'
 }
 function pwAnswer(u){
@@ -2867,7 +3123,7 @@ function pwLearn(u,dir,nested=false){
  pwSeed(u,true)+pwAnswer(u)+pwAsk(i)+
  (nested?'':'<details class="zwMore"><summary>对照同一道题的课文与名言写法</summary>'+zwQuote(i)+
  '<div class="zwHint"><b>可证观点</b><p>'+esc(u.point)+'</p></div><div class="zwModel"><b>原示范段　·　标色处为引语</b><p>'+zwExample(u)+'</p></div></details>')+
- '<div class="zwNote">哲理与示范为教学转述及自拟，文中设想不作史实或引语。可返回哲学详讲核对故事背景。</div>'+
+ '<div class="zwNote">哲理与示范为教学转述及自拟，文中设想不作史实或引语。可回到哲学详讲核对原典与课堂设想的区别。</div>'+
  '<div class="zwActions screen">'+(dir?'<button data-pwfull="'+i+'">读哲学详讲</button>':'<button data-phsee>回看哲学详讲</button>')+
  (!dir?'<button data-pwtopic="'+d.themes[0]+'">同主题 · '+zt[d.themes[0]][0]+'</button>':'')+
  (e.ids.length>1&&(!group||zwFind().length!==e.ids.length)?'<button data-pwexam="'+u.id+'">同题互读 '+e.ids.length+' 篇</button>':'')+
@@ -2882,7 +3138,7 @@ function pwRow(u,opened){
 }
 function pwText(i){
  const u=zu[i],d=pw[i],e=zq[u.id],o=db.deep[i];
- return [u.book+'　·　哲学故事与论证　'+pwTags(i),'作文真题　'+zwSource(u.id),e.tip,'故事　'+pwTitle(i),d.story,o.source,'课内材料　'+u.fact,'哲学辨析　'+d.idea,'初步立意　'+d.first,'进阶立意　'+d.point,'教学自拟　'+d.method+'　'+u.mode,d.model,'写法讲评　'+d.note,'再练一笔　'+d.ask,o.url,db.src[zwRow(u.id).c][4]].filter(Boolean).join('\n')
+ return [u.book+'　·　哲学故事与论证　'+pwTags(i),'作文真题　'+zwSource(u.id),e.tip,'写作取材　'+pwTitle(i),d.story,pwAttribution(i),...pwClassCopy(i),'课内材料　'+u.fact,'哲学辨析　'+d.idea,'初步立意　'+d.first,'进阶立意　'+d.point,'教学自拟　'+d.method+'　'+u.mode,d.model,'写法讲评　'+d.note,'再练一笔　'+d.ask,...(phCards[i].writingLink&&(o.url||phCards[i].refs.length)?['课堂延伸阅读',o.url,...phCards[i].refs.map(x=>x.join('　'))]:[o.url]),db.src[zwRow(u.id).c][4]].filter(Boolean).join('\n')
 }
 function pwTest(u,lines){
  const d=pw[u.i];
@@ -2890,7 +3146,7 @@ function pwTest(u,lines){
 }
 function pwPage(u,student){
  const i=u.i;
- return '<section class="zwSheet pwPage"><h3>'+esc(u.book)+'　·　'+pwTags(i)+'</h3>'+pwSeed(u,false)+(student?pwTest(u,true):pwAnswer(u))+pwAsk(i,student)+(student?'<div class="pwLine"></div>':'')+'</section>'
+ return '<section class="zwSheet pwPage"><h3>'+esc(u.book)+'　·　'+pwTags(i)+'</h3>'+pwSeed(u,false,'paper')+(student?pwTest(u,true):pwAnswer(u))+pwAsk(i,student)+(student?'<div class="pwLine"></div>':'')+'</section>'
 }
 function pwSheets(arr,student){
  return '<div class="zwSheets pwSheets"><h2>哲学故事与论证 · '+(student?'学生练写单':'教师讲义')+'</h2><p>'+(student?'读清题面和文体要求，把哲学故事改写成能回答问题的理由。':'以下均为教学自拟，故事含转述与课堂设想。')+'</p>'+
@@ -2924,7 +3180,7 @@ function pwClick(v,bt){
  else if('pwprint'in v)pwPrint(v);
  else if('pwfull'in v){zwFrom=zwSave();bookGo(+v.pwfull);let a=$('phLesson');a?.querySelectorAll?.('.phPrimary').forEach(el=>el.open=true);a?.scrollIntoView({block:'start'})}
  else if('pwlesson'in v){
-   const a=$('zwLesson'),d=a?.querySelector?.('.pwMini');if(d)d.open=true;(d||a)?.scrollIntoView({block:'start'})
+   const a=$('zwLesson'),d=a?.querySelector?.('.pwMini');if(d){d.open=true;const c=d.querySelector('.pwClass');if(c)c.open=true}(d||a)?.scrollIntoView({block:'start'})
  }
  else return false;
  return true
@@ -3110,11 +3366,11 @@ document.addEventListener('click',ev=>{
  if(kClick(v,bt))return;
  if(examClick(v,bt))return;
  if('view'in v)nav(+v.view);
- if('stdreset'in v){taskFilter=dimFilter=kindFilter=needle=shelf='';render()}
+ if('stdreset'in v){taskFilter=dimFilter=kindFilter=needle=shelf='';duoTopic='';duoReturn=null;duoFocus=0;render()}
  if('hop'in v)$('fromPapers').scrollIntoView({block:'start'});
  if('prguides'in v)printStandards(v.prguides);
  if('stdcopy'in v)copyGuide(bt,+v.stdcopy);
- if('shelf'in v){shelf=shelfBooks[+v.shelf-1]||'';render()}
+ if('shelf'in v){shelf=shelfBooks[+v.shelf-1]||'';duoFocus=0;render()}
  if('rel'in v){if(view===1||view===2){view=0;$('group').value=''}$('relation').value=v.rel;page=0;render();$('fromPapers').scrollIntoView({block:'start'})}
  if('alone'in v)stage(db.rows[+v.alone]);
  if('close'in v)$('stage').close();
@@ -3160,7 +3416,7 @@ for(let i=0;i<levels.length;i++){
  register('f',i,n+' · '+ph.topic,phStoryTitle(ph)+' · '+place,ph.question,[ph.ask,ph.why,ph.answer,ph.reading,ph.story,ph.storyReply,ph.extra,d.source,d.story,d.question,d.argument,noteText(d.notes),d.text,d.pairQ,d.pairA,levels[d.partner]]);
  register('m',i,n+' · '+mq.author,mqLabel(mq),mq.quote,[mq.comment,mq.rel]);
  register('z',i,n+' · '+u.point,zwSource(u.id),u.fact,[u.text,mq.quote,u.mode],u.themes.map(t=>zt[t][0]));
- register('w',i,n+' · '+v.method,zwSource(u.id),v.idea,[v.story,v.first,v.point,v.model,v.note,v.ask],v.themes.map(t=>zt[t][0]));
+ register('w',i,n+' · '+v.method,zwSource(u.id),v.idea,[pwTitle(i),...pwRelatedTerms(i),v.story,v.first,v.point,v.model,v.note,v.ask],v.themes.map(t=>zt[t][0]));
 }
 for(const x of examList)register('p',x.code,examName(x.code),db.src[x.code][2]+' 条题目记录',examShort(x),[x.kind,db.src[x.code][6]],x.code);
 for(const g of lectures)register('r',g.n,g.title,kBoard(g.r)+' · 第 '+rvNum(g)+' 讲 · '+kArea(g.r),g.method,[g.how,g.loss,g.ask,g.example,label(g.r),g.r.q]);
@@ -3777,8 +4033,11 @@ function section(o,mode,ctx,ordinal){
   q=citation(m)+para(mqRead(phCards[id]))+lines(3);a=parts('回扣主旨',para(m.comment))
  }else if(type==='f'){
   const p=phCards[id],d=db.deep[id],mate=levels[d.partner];
-  sub=phStoryTitle(p);q=parts('先作判断',para(p.question))+parts(sub,para(d.source)+dpParagraphs(d.story))+parts('追问与对读',numbered([d.question,p.ask,'对读《'+dpInner(mate)+'》　'+d.pairQ])+lines(5));
-  if(teacher||board)a=parts('思考路径',para(p.why)+para(p.answer)+para(p.reading))+parts('深入分析',dpParagraphs(d.argument))+parts('课文细读',dpParagraphs(d.text))+parts('对读参考',para(d.pairA))
+  sub=phStoryTitle(p);q=parts('先作判断',para(p.question))+parts(sub,para(d.source)+dpParagraphs(d.story));
+  if(p.notice&&p.num!==60)q+=para(p.notice);
+  q+=parts('追问与对读',numbered([d.question,(p.renewed?'回读'+phPrintPage(p)+'　':'')+p.ask,'对读《'+dpInner(mate)+'》'+(p.renewed?phPrintPage(phCards[d.partner]):'')+'　'+d.pairQ])+lines(5));
+  if(p.extra.length)q+=parts('课堂追问',numbered(p.extra.map(x=>x[0]))+lines(5));
+  if(teacher||board)a=parts('思考路径',para(p.why)+para(p.answer)+para(p.reading))+parts('深入分析',dpParagraphs(d.argument))+parts('课文细读',dpParagraphs(d.text))+parts('对读参考',para(d.pairA))+(p.extra.length?parts('追问参考',numbered(p.extra.map(x=>x[1]))):'')+noteTable(d.notes)
  }else if(type==='r'){
   const g=lectures[id];sub=kArea(g.r);
   const idx=l.items.indexOf(keyQ(g.r));
@@ -3801,7 +4060,10 @@ function section(o,mode,ctx,ordinal){
    q+=parts('从课文取材',para(u.fact)+citation(m))+para('选取一处细节，结合引语，写一段回应题意的文字。')+lines(6);
    a=parts('立意与示范',para(u.point)+para(u.text))
   }else{
-   q+=parts('哲学故事',para(p.story))+parts('试改这个判断',para(p.first)+para(p.ask)+lines(6));
+   const ph=phCards[id];
+   q+=parts('写作取材 · '+pwTitle(id),para(p.story)+para(pwAttribution(id)));
+   if(ph.writingLink)q+=parts('课堂对照 · '+phStoryTitle(ph),l.items.includes('f'+id)&&!board?para('参读本课第 '+(l.items.indexOf('f'+id)+1)+' 项的故事与追问。'):para(pwClassText(ph))+para(db.deep[id].source)+para(db.deep[id].question));
+   q+=parts('试改这个判断',para(p.first)+para(p.ask)+lines(6));
    a=parts('辨析与立意',para(p.idea)+para(p.point))+parts('示范与说明',para(p.model)+para(p.note))
   }
  }
@@ -4027,9 +4289,12 @@ render();
 
 // Only handle a validated catalogue filter or a stable 1-based lesson number.
 function openPhilosophyRoute(route) {
+  if(route==='pairs'&&duoList.length){duoOpen(0);return}
+  const duoID=typeof route==='string'&&/^pair[1-9][0-9]?$/.test(route)?Number(route.slice(4)):0;
+  if(duoID&&duoByID.has(duoID)){duoOpen(duoID);return}
   const n=Number(route);
   if(route!=='new'&&!(Number.isInteger(n)&&String(n)===route&&n>=1&&n<=phCards.length))return;
-  phMode=true;mqMode=false;phBack=0;
+  phMode=true;mqMode=false;duoMode=false;duoFocus=0;duoReturn=null;duoTopic='';phBack=0;
   if(route==='new'){
     needle='新编详讲';
     taskFilter=dimFilter=kindFilter=shelf='';
@@ -4063,7 +4328,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-dc6cb9ec3d97.bin", 589824], ["lesson-b2e2fa65bd71.bin", 589824], ["lesson-e21e2695534c.bin", 589824], ["lesson-7e501b959710.bin", 589824], ["lesson-ded187dedf04.bin", 589824], ["lesson-5ef59e767314.bin", 589824], ["lesson-84be1b1a9c6a.bin", 589824], ["lesson-dedeea657e77.bin", 589824], ["lesson-6a1e523521cb.bin", 29022]];
+const resources=[["lesson-59e62683e700.bin", 589824], ["lesson-51b9b6d34b82.bin", 589824], ["lesson-208bdcdeaa1a.bin", 589824], ["lesson-b6dbf54561fc.bin", 589824], ["lesson-096cdefb1f59.bin", 589824], ["lesson-dcf5480d72db.bin", 589824], ["lesson-820e910d332e.bin", 589824], ["lesson-246663918ad9.bin", 589824], ["lesson-1865550dfc8d.bin", 43142]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
@@ -4144,9 +4409,10 @@ function wire(){
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-copy-lesson')){
    const target=b.getAttribute('data-copy-lesson');
-   if(target!=='new'&&!(/^[1-9]\d{0,2}$/.test(target)&&Number(target)<=144))return;
+   const duo=target==='pairs'||(/^pair[1-9]\d?$/.test(target)&&Number(target.slice(4))<=72);
+   if(!duo&&target!=='new'&&!(/^[1-9]\d{0,2}$/.test(target)&&Number(target)<=144))return;
    const url=location.origin+location.pathname+'?ph='+target+'#'+identity;
-   const label=target==='new'?'复制新编目录链接':'复制本篇链接';
+   const label=target==='pairs'?'复制对读目录链接':duo?'复制本组链接':target==='new'?'复制新编目录链接':'复制本篇链接';
    const fallback=()=>{
     copyFallback(url);
     by('linkManual').scrollIntoView({block:'center'});
