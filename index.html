@@ -1337,6 +1337,14 @@ body{padding:0;background:white}
 .rdInside .rdShareNote{font-size:13px;line-height:1.65;color:#526a62;margin:-8px 0 15px}
 .rdCount{flex-wrap:wrap}
 
+.rdTools .lcCopy,.rdCount .lcCopy{background:#e8f4ed;color:#164e3b;border-color:#77a497;font-weight:600}
+.lcManual{flex:1 1 100%;grid-column:1/-1;display:flex;align-items:flex-end;gap:9px;padding:10px;background:#f3f7f5;border-radius:6px}
+.lcManual[hidden]{display:none!important}
+.lcManual label{display:block;flex:1 1 auto;min-width:0;color:#27483b;font-size:14px;line-height:1.6}
+.lcManual input{display:block;border:1px solid #94afa2;background:white;width:100%;border-radius:6px;font-size:16px;padding:8px 10px;margin:5px 0 0}
+.lcManual button{flex-shrink:0}
+@media(max-width:550px){.rdCount{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.rdCount button{padding:6px 3px;font-size:13px}.rdCount button[data-rdseek]{grid-column:1/-1}}
+
 [hidden]{display:none!important}
 body{font-size:16px}
 
@@ -2259,8 +2267,12 @@ function phBody(p,show=false,student=false,stage=false){
  return a
 }
 function phFoot(p){
- const d=dpFor(p);
- return '<div class="phFoot">'+esc(phWhere(p))+(p.renewed?(p.num?'。原问沿用课件。':'。')+(p.writer==='豆包'?'豆包网页版在「工作 · 深度」模式下重写初稿。':'DeepSeek 网页版开启深度思考重写初稿。')+'经核对、改写和补充，答案供课堂讨论。':p.revised?'。提问沿用课件，故事与解析据《哲学故事与解析》修订。课堂设例供讨论。':p.num?'。提问和简版故事据课件整理，课文引句按教材校订。详讲含原典转述与课堂设想，补写情节和分析供讨论。':'。情境及解读供教学使用。')+(d.url?' '+link(d.url,(p.revised?'查阅原典 · ':'故事延伸阅读 · ')+esc(d.url.split('/')[2].replace(/^www\./,''))):'')+(p.refs.length?'<div>'+p.refs.map(([t,u])=>link(u,esc(t))).join('　')+'</div>':'')+'</div>'
+ const d=dpFor(p), i=phCards.indexOf(p)+1;
+ const extra=db.sourceSupplements[i]||[];
+ const original=p.refs.filter(pair=>!([5,140].includes(i)&&['penelope.uchicago.edu','www.cabinet.ox.ac.uk'].includes(pair[1].split('/')[2])));
+ const direct=d.url&&i!==143&&i!==6;
+ const readings=[...extra,...original];
+ return '<div class="phFoot">'+esc(phWhere(p))+(p.renewed?(p.num?'。原问沿用课件。':'。')+(p.writer==='豆包'?'豆包网页版在「工作 · 深度」模式下重写初稿。':'DeepSeek 网页版开启深度思考重写初稿。')+'经核对、改写和补充，答案供课堂讨论。':p.revised?'。提问沿用课件，故事与解析据《哲学故事与解析》修订。课堂设例供讨论。':p.num?'。提问和简版故事据课件整理，课文引句按教材校订。详讲含原典转述与课堂设想，补写情节和分析供讨论。':'。情境及解读供教学使用。')+(direct?' '+link(d.url,(p.revised?'查阅原典 · ':'故事延伸阅读 · ')+esc(d.url.split('/')[2].replace(/^www\./,''))):'')+(readings.length?'<div>'+readings.map(([t,u])=>link(u,esc(t))).join('　')+'</div>':'')+'</div>'
 }
 function phLesson(i){
  const p=phCards[i];
@@ -2784,8 +2796,39 @@ function rdShare(key,title){
  return '<button type="button" data-copy-lesson="'+key+'" title="链接会打开整座检索库，收件人可查看讲评与答案。发给学生可用复制学生题单。" aria-live="polite">'+title+'</button>'
 }
 function rdShareTip(){
- return '<p class="rdShareNote">练习链接可查看整库和讲评。发给学生时，可用“复制学生题单”单独发送问题。</p>'
+ return '<p class="rdShareNote">学生链接可以查看全部 144 份练习，仅含问题和提示。教师链接可打开整库与讲评。</p>'
 }
+function learnerButton(n){
+ return '<button type="button" class="lcCopy" data-learner="'+n+'" aria-live="polite" title="学生网页含全部 144 份练习，只有题目与提示">'+(n?'复制本课学生链接':'复制学生目录链接')+'</button>'
+}
+function learnerAddress(id){
+ const n=Number(id);
+ if(!Number.isInteger(n)||n<0||n>rdCards.length||String(n)!==String(id)||!/^[a-f0-9]{32}$/.test(db.studentEntry))return '';
+ const host=typeof location!=='undefined'&&location.origin==='https://yuwen-2017-2026.kongcartier.chatgpt.site'?'https://yuwen-2017-2026.kongcartier.chatgpt.site/':'https://ellison-zhou.github.io/yuwen-classroom/';
+ return host+'learn.html'+(n?'?lesson='+n:'')+'#'+db.studentEntry
+}
+async function copyLearner(id,bt){
+ const url=learnerAddress(id);if(!url)return;
+ const label=id==='0'?'复制学生目录链接':'复制本课学生链接';
+ const parent=bt.parentNode;
+ let box=parent.querySelector('.lcManual');
+ try{
+  await navigator.clipboard.writeText(url);
+  if(box)box.hidden=true;
+  bt.textContent='已复制学生链接';
+  setTimeout(()=>{if(bt.isConnected)bt.textContent=label},2200)
+ }catch{
+  if(!box){
+   box=document.createElement('div');box.className='lcManual';
+   box.innerHTML='<label>请长按或选中下方的学生链接，复制整行。<input readonly type="text" aria-label="学生练习链接"></label><button type="button" data-lcclose>收起</button>';
+   parent.appendChild(box)
+  }
+  box.hidden=false;
+  const input=box.querySelector('input');input.value=url;input.onclick=()=>input.select();
+  box.scrollIntoView({block:'center'});input.focus();input.select();input.setSelectionRange?.(0,url.length)
+ }
+}
+
 function rdIntro(){
  return '<div class="rdIntro"><p>先做真题，再找两处课文依据，最后回答一个追问。学生题单和投屏只显示问题与提示。</p><p>“卷中涉及”包括题干、选项、默写与整本书阅读。“教学迁移”选用方法相通的题目，卷面未必出现这篇课文。</p></div>'
 }
@@ -2798,7 +2841,7 @@ function rdIndex(){
  const choose=k=>found.filter(d=>!k||((d.kind==='教学迁移')===(k==='transfer')));
  const ls=choose(rdKind);
  const opts=[['','全部'],['cited','卷中涉及'],['transfer','教学迁移']];
- const top='<div class="rdHeader"><div class="rdKinds">'+opts.map(([k,t])=>'<button type="button" data-rdkind="'+k+'" aria-pressed="'+(k===rdKind)+'">'+t+' '+choose(k).length+'</button>').join('')+'</div><div class="rdCount"><b>'+ls.length+' 份练习</b><span>'+new Set(ls.flatMap(d=>d.ids)).size+' 道真题</span><button type="button" data-rdseek>搜篇名或题号 ↑</button>'+rdShare('read','复制对读练习目录链接')+'</div></div>';
+ const top='<div class="rdHeader"><div class="rdKinds">'+opts.map(([k,t])=>'<button type="button" data-rdkind="'+k+'" aria-pressed="'+(k===rdKind)+'">'+t+' '+choose(k).length+'</button>').join('')+'</div><div class="rdCount"><b>'+ls.length+' 份练习</b><span>'+new Set(ls.flatMap(d=>d.ids)).size+' 道真题</span><button type="button" data-rdseek>搜篇名或题号 ↑</button>'+learnerButton(0)+rdShare('read','复制教师目录链接')+'</div></div>';
  if(!ls.length)return top+'<div class="empty">没有符合筛选条件的对读练习。<button data-stdreset>清除筛选</button></div>';
  return top+shelfBooks.map(b=>{
   const part=ls.filter(d=>db.book[levels[d.n-1]][0]===b);if(!part.length)return '';
@@ -2839,7 +2882,7 @@ function rdPanel(i){
  const back=fromExam&&d.ids.includes(db.rows[fromExam.i]?.id)?'<button type="button" data-exbackq>‹ 返回原题</button>':'';
  return '<details class="rdPanel screen" id="rdPanel"><summary><span class="rdTitle"><b>课文与真题对读</b><span>'+esc(d.label)+'</span></span><small>'+esc(rdTags(d).join('　/　'))+'　·　'+esc(d.kind)+'</small></summary>'+
  '<div class="rdInside"><h3>'+esc(levels[i])+'</h3><div class="rdInfo">'+esc(rdCaption(i))+'</div>'+
- '<div class="rdTools">'+back+'<button type="button" data-rdstage="'+d.n+'" class="prim">投屏提问</button><button type="button" data-rdcopy="'+d.n+'">复制学生题单</button><button type="button" data-rdprint="'+d.n+'">打印学生题单</button><button type="button" data-rdprint="'+d.n+'" data-rdkey>打印教师讲评</button>'+rdShare('read'+d.n,'复制练习链接')+'</div>'+rdShareTip()+
+ '<div class="rdTools">'+back+'<button type="button" data-rdstage="'+d.n+'" class="prim">投屏提问</button><button type="button" data-rdcopy="'+d.n+'">复制学生题单</button><button type="button" data-rdprint="'+d.n+'">打印学生题单</button><button type="button" data-rdprint="'+d.n+'" data-rdkey>打印教师讲评</button>'+learnerButton(d.n)+rdShare('read'+d.n,'复制教师练习链接')+'</div>'+rdShareTip()+
  rdBody(i,'live')+'<div class="rdTools rdFoot"><button type="button" data-rdhome>‹ 真题对读目录</button><button type="button" data-phsee>看哲学故事与解析 ↓</button><button type="button" data-rdhide>收起练习</button></div></div></details>'
 }
 function rdShow(){
@@ -2867,6 +2910,8 @@ function rdOpen(n){
  else{nav(6);document.querySelector('.phSwitch')?.scrollIntoView({block:'start'})}
 }
 function rdClick(v,bt){
+ if('learner'in v){copyLearner(v.learner,bt);return true}
+ if('lcclose'in v){const box=bt.closest('.lcManual');box.hidden=true;box.parentNode.querySelector('[data-learner]')?.focus();return true}
  if('rdgo'in v){
   const i=Number(v.rdgo)-1;if(!rdCards[i])return true;
   if(view===6){if(rdMode)rdTop=window.scrollY;else phBack=window.scrollY}
@@ -4605,7 +4650,7 @@ function readScript(path) {
  tag.textContent=src.textContent;
  document.head.appendChild(tag); tag.remove(); src.remove();
 }
-const resources=[["lesson-6bc17889dfa7.bin", 589824], ["lesson-1b08c6473016.bin", 589824], ["lesson-048d8afb3742.bin", 589824], ["lesson-841ae18f6fab.bin", 589824], ["lesson-fc6350651709.bin", 589824], ["lesson-f1efadb0a696.bin", 589824], ["lesson-9e34d75a862d.bin", 589824], ["lesson-0ccf08b99b8a.bin", 589824], ["lesson-d9efe0962da3.bin", 142295]];
+const resources=[["lesson-9b186e37c358.bin", 589824], ["lesson-9dc8626e998b.bin", 589824], ["lesson-534200fc90e0.bin", 589824], ["lesson-30e01f10f68f.bin", 589824], ["lesson-6ea2e487c97d.bin", 589824], ["lesson-8216f23b39dd.bin", 589824], ["lesson-6e8749e1f250.bin", 589824], ["lesson-05d3ddb89ffd.bin", 589824], ["lesson-91ed7a0c3c93.bin", 143708]];
 function waitTime(ms){return new Promise(r=>setTimeout(r,ms))}
 async function downloadAsset(path,expected,onRead) {
  for(let turn=0;turn<3;turn++){
@@ -4694,7 +4739,7 @@ function wire(){
     if(typeof findExamTarget!=='function'||!findExamTarget(target,mode))return;
    }else if(!read&&!duo&&target!=='new'&&!(/^[1-9]\d{0,2}$/.test(target)&&Number(target)<=144))return;
    const url=location.origin+location.pathname+'?'+mode+'='+target+'#'+identity;
-   const label=target==='read'?'复制对读练习目录链接':read?'复制练习链接':mode==='paper'?'复制整卷链接':mode==='q'?'复制本题链接':target==='pairs'?'复制对读目录链接':duo?'复制本组链接':target==='new'?'复制新编目录链接':'复制本篇链接';
+   const label=target==='read'?'复制教师目录链接':read?'复制教师练习链接':mode==='paper'?'复制整卷链接':mode==='q'?'复制本题链接':target==='pairs'?'复制对读目录链接':duo?'复制本组链接':target==='new'?'复制新编目录链接':'复制本篇链接';
    const fallback=()=>{
     copyFallback(url);
     by('linkManual').scrollIntoView({block:'center'});
