@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no,email=no,address=no"><meta name="theme-color" content="#123946">
+<title>语文真题练习 · 学生版</title><link rel="icon" href="book.svg">
+<style>*{box-sizing:border-box}
+html{color:#183842;background:#f2f6f5;font:16px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;text-size-adjust:100%}
+body,p,h1,h2,h3,figure{margin:0}button,input,select,textarea{color:inherit;font:inherit}
+a,button,select,summary{cursor:pointer;touch-action:manipulation}
+button,a{font-size:14px;font-weight:550;color:#165950;text-underline-offset:4px}
+button,select,input,textarea{border:1px solid #c4d5d2;border-radius:8px;background:white;padding:7px 14px;min-height:42px}
+button:hover{border-color:#2b766a;background:#eff8f4}button:disabled{opacity:.6}
+button.main,#workForm button{background:#136757;color:#fff;border-color:#136757}
+button[aria-pressed="true"]{background:#fff4e7;border-color:#c98043;color:#8e4516}
+h1,h2{font-family:STSong,"Songti SC",serif;line-height:1.45;color:#143d47}
+h1{font-size:clamp(23px,3vw,31px)}h2{font-size:23px}h2 small{font:500 14px/1.45 system-ui;color:#88502b;margin-left:8px}
+.banner{color:#fff;background:#123946;border-top:4px solid #bc704c}.banner .wrap{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600}.banner small{color:#d1ebe8}
+.wrap{width:min(1100px,94%);margin:auto}
+.paper,.readingBlock{padding:clamp(16px,2.2vw,30px);border-radius:13px;border:1px solid #d3dfdc;background:white;margin-bottom:16px;min-width:0;overflow-wrap:anywhere}
+#load{max-width:680px;margin:7vh auto;padding:clamp(20px,4vw,34px)}
+#load p,#desc{line-height:1.72;font-size:15px;color:#4d636a;margin-top:8px}
+#workForm{margin-top:16px}#workForm label{font-size:14px;color:#4c6067}
+#workForm div,.op,.split,.head,.actions,footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.op:not(:empty){margin-top:10px}#workForm input{flex:1;min-width:140px;width:100%;padding:10px}
+.split,.actions{justify-content:space-between}
+#workHeader{margin-top:20px}
+.layout{display:grid;grid-template-columns:222px minmax(0,1fr);gap:16px;align-items:start}
+aside.paper{position:sticky;top:12px;max-height:85vh;padding:16px;overflow:auto}
+#road{order:3;flex-basis:100%;font-size:14px;color:#475f64}
+#toggle{padding:2px 6px;min-height:34px;border:0}
+#jumps{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#jumps button{font-size:13px;padding:4px;min-height:40px}
+#jumps .filled{border-color:#c6e0da;color:#005844;background:#e6f3ed}
+#jumps .marked{border-color:#d09a69;color:#824825;background:#fff4e8}
+.readingBlock>summary{font-weight:650;color:#19594e}
+.readingBlock>summary span{font-size:14px;display:inline-block;line-height:1.4;font-weight:500;color:#496963;padding:0 5px}
+.reading,.response{white-space:pre-wrap;overflow-wrap:anywhere;font:18px/1.95 "Songti SC",STSong,SimSun,serif;margin-top:15px;letter-spacing:.01em}
+.mk-u{text-decoration:underline;text-underline-offset:4px}.mk-dot{text-emphasis:filled dot;text-emphasis-position:under right;-webkit-text-emphasis:filled dot;-webkit-text-emphasis-position:under}.mk-wave{text-decoration:underline wavy;text-underline-offset:4px}
+.poem{white-space:nowrap}
+.meta{color:#546870;font-size:14px;margin:6px 0}
+.meta button{padding:3px 10px;min-height:36px}
+.versions{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:10px}
+.versions select{font-size:16px;color:#105d53;max-width:74%;appearance:none;padding-right:35px;background:white no-repeat right 10px center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 9'%3E%3Cpath d='m1 1 6 6 6-6' fill='none' stroke='%23265d58' stroke-width='1.8'/%3E%3C/svg%3E")}
+.figs{margin-top:12px}.figs figure{text-align:center;break-inside:avoid}.figs img{vertical-align:middle;max-width:100%;height:auto}.choices{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.write{margin:18px 0 10px}.write .split{font-size:14px;color:#42605d}.write textarea{width:100%;display:block;padding:12px;background:#f8fbf9;line-height:1.8;margin-top:6px;resize:vertical}
+.response,.print{display:none}
+footer{justify-content:center;padding:10px 0 36px;color:#4f6866;font-size:14px}footer p{width:100%;text-align:center}
+#reader{background:#fffefb;color:#112e38;border:none;border-radius:14px;padding:0 22px 22px;max-height:89vh;max-height:89dvh;width:min(90%,820px);overscroll-behavior:contain}
+#reader::backdrop{background:#142f3999}
+#reader .split{background:#fffefb;position:sticky;top:0;border-bottom:1px solid #d9e3e1;padding:12px 0;z-index:2}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:740px){
+ .wrap{width:94%}.banner .wrap{min-height:52px}#workHeader{margin-top:12px}.paper,.readingBlock{padding:14px;margin-bottom:12px}
+ .layout{display:block}aside.paper{top:0;z-index:4;padding:7px 12px;max-height:35dvh;box-shadow:0 4px 16px #18384212}
+ #road{flex:1;order:0;text-align:right;font-size:13px}
+ #jumps{grid-template-columns:repeat(auto-fit,minmax(70px,1fr));padding:4px 0}
+ .unit,.readingBlock{scroll-margin-top:var(--jump,65px)}.write textarea{scroll-margin-top:var(--jump,65px)}
+ .reading{font-size:17px;line-height:1.94}.choices{grid-template-columns:1fr}
+ #reader{width:96%;padding:0 16px 16px}h2{font-size:21px}
+}
+@media(max-width:390px){.meta{font-size:13px}.head{gap:2px}h2 small{font-size:13px}}
+@page{margin:16mm}
+@media print{
+ html,body,main{background:white;color:black!important;font-size:11pt}.wrap{width:100%}.banner,.noPrint,.actions,.write textarea,dialog{display:none!important}
+ .layout{display:block}.paper,.readingBlock{border:none;padding:0;margin:8pt 0}
+ .reading,.response{display:block;font-size:12pt;line-height:1.7;orphans:2;widows:2}.head,.meta,summary,h2{break-after:avoid}
+ .response{min-height:30mm;border-block:1px solid #bcbcbc;padding-block:6pt}.print{display:block;margin-block:12pt}
+ .figs img{max-height:55vh;object-fit:contain}
+}
+
+
+[hidden]{display:none!important}html{scroll-padding-top:16px}
+.padBar,.padActions,.padTitle{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.padBar,.padTitle{justify-content:space-between}
+.padBar{margin:14px 0 6px;border-top:1px solid #d4e1dc;padding-top:16px}.padProgress{display:flex;align-items:center;gap:12px;flex:1 0 160px;font-size:14px}
+.padProgress strong{white-space:nowrap}.padProgress progress{max-width:150px;min-width:32px;width:100%;height:7px;background:#deebe6;accent-color:#116756;overflow:hidden;border:none;border-radius:6px}
+.padProgress progress::-webkit-progress-value{background:#116756}.padProgress progress::-webkit-progress-bar{background:#deebe6}
+.padActions button,.padTitle button,#padPrefs button{min-height:40px;padding:6px 12px;font-size:14px;border-radius:8px;border:1px solid #b9cfc6;background:white;color:#12483e;white-space:normal}
+button#padGo,button#padCopy{background:#105f52;color:white;border-color:#105f52}
+#padExport:disabled{opacity:.6;cursor:default}
+#padMsg,#padPrefs p,#padResult,#padSheet p{color:#526761;font-size:14px;line-height:1.65;margin-top:7px}
+#padPrefs{padding:14px;background:#eff6f1;margin:10px 0;border-radius:8px}#padPrefs input{accent-color:#135d4e;width:18px;height:18px;vertical-align:-3px}
+#padPrefs button{color:#904227;margin-top:10px}
+#padSheet{max-width:min(92vw,640px);width:100%;max-height:90vh;max-height:90dvh;overflow:auto;position:fixed;inset:0;margin:auto;padding:clamp(16px,4vw,24px);border:1px solid #c6d9d2;border-radius:14px;color:#153c35}
+#padSheet::backdrop{background:#0a2c2cb3}#padPreview{margin:14px 0;width:100%;resize:vertical;display:block;min-height:120px;max-height:44dvh;color:#163c37;font-size:16px;line-height:1.8;background:#f6faf7;padding:12px;border-radius:6px;border:1px solid #bdcfc6}
+.padFlag{display:inline-block;border-radius:4px;font-size:13px;font-weight:500;color:#5c6f68;margin:0 0 0 6px;white-space:nowrap;vertical-align:middle}
+[data-filled=done] .padFlag{color:#006751;background:#e5f5ea;padding:1px 6px}
+[data-filled=half] .padFlag{color:#8e431f}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #b45a21;outline-offset:3px}
+@media(max-width:690px){.padBar{display:block}.padProgress{margin:0 0 10px}.padProgress progress{max-width:none}.padActions{gap:6px}.padActions button{flex:1 0 auto;padding:6px 7px;min-height:42px}}
+@media print{.noPrint,#padSheet,.padFlag{display:none!important}}
+
+</style></head>
+<body>
+<div class="banner"><div class="wrap"><span>高中语文　/　真题练习</span><small>学生版</small></div></div>
+<main class="wrap">
+<section id="load" class="paper"><h1 id="loadHead">正在打开练习</h1><p id="loadMsg" aria-live="polite">正在整理本次练习的题目与阅读材料。</p>
+<form hidden id="workForm"><label for="workInput">老师发来的真题练习链接</label><div><input id="workInput" type="text" spellcheck="false" autocomplete="off" placeholder="粘贴完整链接，包括 # 后的内容"><button>打开</button></div></form>
+<div class="op"><button id="retry" hidden>重新加载</button><a id="switch" hidden rel="noreferrer">换线路打开</a></div>
+<noscript>请用支持 JavaScript 的浏览器打开练习。</noscript>
+</section>
+<div id="work" hidden>
+<header class="paper" id="workHeader"><div class="split"><h1 id="title">语文真题练习</h1><button id="print" class="noPrint">打印练习</button></div>
+<p id="desc"></p><span class="print">姓名　　　　　　　　　　班级　　　　　　　　　　日期　　　　　　　　　　</span></header>
+<div class="layout">
+<aside class="paper noPrint" aria-label="答题卡">
+<div class="split"><strong>答题卡</strong><span id="road"></span><button id="toggle" aria-expanded="true" aria-controls="jumps">收起</button></div>
+<div id="jumps"></div></aside>
+<section id="taskList" aria-label="本次练习"></section>
+</div>
+<footer class="noPrint"><p>题号按本次练习排列，原卷题号另行标注。作答完成后，请按老师要求提交。</p><button id="exportAgain">导出作答</button><button id="returnTop">回到顶部</button></footer>
+</div></main>
+<dialog id="reader" aria-labelledby="readerTitle"><div class="split"><h2 id="readerTitle">阅读材料</h2><button id="closeReader">返回作答</button></div><div id="reading"></div></dialog>
+<script>/*! (The MIT License)
+
+Copyright (C) 2014-2017 by Vitaly Puzrin and Andrei Tuputcyn
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ */
+!function(e){if("object"==typeof exports&&"undefined"!=typeof module)module.exports=e();else if("function"==typeof define&&define.amd)define([],e);else{("undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof self?self:this).pako=e()}}(function(){return function r(o,s,f){function l(t,e){if(!s[t]){if(!o[t]){var i="function"==typeof require&&require;if(!e&&i)return i(t,!0);if(d)return d(t,!0);var n=new Error("Cannot find module '"+t+"'");throw n.code="MODULE_NOT_FOUND",n}var a=s[t]={exports:{}};o[t][0].call(a.exports,function(e){return l(o[t][1][e]||e)},a,a.exports,r,o,s,f)}return s[t].exports}for(var d="function"==typeof require&&require,e=0;e<f.length;e++)l(f[e]);return l}({1:[function(e,t,i){"use strict";var n="undefined"!=typeof Uint8Array&&"undefined"!=typeof Uint16Array&&"undefined"!=typeof Int32Array;i.assign=function(e){for(var t,i,n=Array.prototype.slice.call(arguments,1);n.length;){var a=n.shift();if(a){if("object"!=typeof a)throw new TypeError(a+"must be non-object");for(var r in a)t=a,i=r,Object.prototype.hasOwnProperty.call(t,i)&&(e[r]=a[r])}}return e},i.shrinkBuf=function(e,t){return e.length===t?e:e.subarray?e.subarray(0,t):(e.length=t,e)};var a={arraySet:function(e,t,i,n,a){if(t.subarray&&e.subarray)e.set(t.subarray(i,i+n),a);else for(var r=0;r<n;r++)e[a+r]=t[i+r]},flattenChunks:function(e){var t,i,n,a,r,o;for(t=n=0,i=e.length;t<i;t++)n+=e[t].length;for(o=new Uint8Array(n),t=a=0,i=e.length;t<i;t++)r=e[t],o.set(r,a),a+=r.length;return o}},r={arraySet:function(e,t,i,n,a){for(var r=0;r<n;r++)e[a+r]=t[i+r]},flattenChunks:function(e){return[].concat.apply([],e)}};i.setTyped=function(e){e?(i.Buf8=Uint8Array,i.Buf16=Uint16Array,i.Buf32=Int32Array,i.assign(i,a)):(i.Buf8=Array,i.Buf16=Array,i.Buf32=Array,i.assign(i,r))},i.setTyped(n)},{}],2:[function(e,t,i){"use strict";var f=e("./common"),a=!0,r=!0;try{String.fromCharCode.apply(null,[0])}catch(e){a=!1}try{String.fromCharCode.apply(null,new Uint8Array(1))}catch(e){r=!1}for(var l=new f.Buf8(256),n=0;n<256;n++)l[n]=252<=n?6:248<=n?5:240<=n?4:224<=n?3:192<=n?2:1;function d(e,t){if(t<65534&&(e.subarray&&r||!e.subarray&&a))return String.fromCharCode.apply(null,f.shrinkBuf(e,t));for(var i="",n=0;n<t;n++)i+=String.fromCharCode(e[n]);return i}l[254]=l[254]=1,i.string2buf=function(e){var t,i,n,a,r,o=e.length,s=0;for(a=0;a<o;a++)55296==(64512&(i=e.charCodeAt(a)))&&a+1<o&&56320==(64512&(n=e.charCodeAt(a+1)))&&(i=65536+(i-55296<<10)+(n-56320),a++),s+=i<128?1:i<2048?2:i<65536?3:4;for(t=new f.Buf8(s),a=r=0;r<s;a++)55296==(64512&(i=e.charCodeAt(a)))&&a+1<o&&56320==(64512&(n=e.charCodeAt(a+1)))&&(i=65536+(i-55296<<10)+(n-56320),a++),i<128?t[r++]=i:(i<2048?t[r++]=192|i>>>6:(i<65536?t[r++]=224|i>>>12:(t[r++]=240|i>>>18,t[r++]=128|i>>>12&63),t[r++]=128|i>>>6&63),t[r++]=128|63&i);return t},i.buf2binstring=function(e){return d(e,e.length)},i.binstring2buf=function(e){for(var t=new f.Buf8(e.length),i=0,n=t.length;i<n;i++)t[i]=e.charCodeAt(i);return t},i.buf2string=function(e,t){var i,n,a,r,o=t||e.length,s=new Array(2*o);for(i=n=0;i<o;)if((a=e[i++])<128)s[n++]=a;else if(4<(r=l[a]))s[n++]=65533,i+=r-1;else{for(a&=2===r?31:3===r?15:7;1<r&&i<o;)a=a<<6|63&e[i++],r--;1<r?s[n++]=65533:a<65536?s[n++]=a:(a-=65536,s[n++]=55296|a>>10&1023,s[n++]=56320|1023&a)}return d(s,n)},i.utf8border=function(e,t){var i;for((t=t||e.length)>e.length&&(t=e.length),i=t-1;0<=i&&128==(192&e[i]);)i--;return i<0?t:0===i?t:i+l[e[i]]>t?i:t}},{"./common":1}],3:[function(e,t,i){"use strict";t.exports=function(e,t,i,n){for(var a=65535&e|0,r=e>>>16&65535|0,o=0;0!==i;){for(i-=o=2e3<i?2e3:i;r=r+(a=a+t[n++]|0)|0,--o;);a%=65521,r%=65521}return a|r<<16|0}},{}],4:[function(e,t,i){"use strict";t.exports={Z_NO_FLUSH:0,Z_PARTIAL_FLUSH:1,Z_SYNC_FLUSH:2,Z_FULL_FLUSH:3,Z_FINISH:4,Z_BLOCK:5,Z_TREES:6,Z_OK:0,Z_STREAM_END:1,Z_NEED_DICT:2,Z_ERRNO:-1,Z_STREAM_ERROR:-2,Z_DATA_ERROR:-3,Z_BUF_ERROR:-5,Z_NO_COMPRESSION:0,Z_BEST_SPEED:1,Z_BEST_COMPRESSION:9,Z_DEFAULT_COMPRESSION:-1,Z_FILTERED:1,Z_HUFFMAN_ONLY:2,Z_RLE:3,Z_FIXED:4,Z_DEFAULT_STRATEGY:0,Z_BINARY:0,Z_TEXT:1,Z_UNKNOWN:2,Z_DEFLATED:8}},{}],5:[function(e,t,i){"use strict";var s=function(){for(var e,t=[],i=0;i<256;i++){e=i;for(var n=0;n<8;n++)e=1&e?3988292384^e>>>1:e>>>1;t[i]=e}return t}();t.exports=function(e,t,i,n){var a=s,r=n+i;e^=-1;for(var o=n;o<r;o++)e=e>>>8^a[255&(e^t[o])];return-1^e}},{}],6:[function(e,t,i){"use strict";t.exports=function(){this.text=0,this.time=0,this.xflags=0,this.os=0,this.extra=null,this.extra_len=0,this.name="",this.comment="",this.hcrc=0,this.done=!1}},{}],7:[function(e,t,i){"use strict";t.exports=function(e,t){var i,n,a,r,o,s,f,l,d,c,u,h,b,m,w,k,_,g,v,p,x,y,S,E,Z;i=e.state,n=e.next_in,E=e.input,a=n+(e.avail_in-5),r=e.next_out,Z=e.output,o=r-(t-e.avail_out),s=r+(e.avail_out-257),f=i.dmax,l=i.wsize,d=i.whave,c=i.wnext,u=i.window,h=i.hold,b=i.bits,m=i.lencode,w=i.distcode,k=(1<<i.lenbits)-1,_=(1<<i.distbits)-1;e:do{b<15&&(h+=E[n++]<<b,b+=8,h+=E[n++]<<b,b+=8),g=m[h&k];t:for(;;){if(h>>>=v=g>>>24,b-=v,0===(v=g>>>16&255))Z[r++]=65535&g;else{if(!(16&v)){if(0==(64&v)){g=m[(65535&g)+(h&(1<<v)-1)];continue t}if(32&v){i.mode=12;break e}e.msg="invalid literal/length code",i.mode=30;break e}p=65535&g,(v&=15)&&(b<v&&(h+=E[n++]<<b,b+=8),p+=h&(1<<v)-1,h>>>=v,b-=v),b<15&&(h+=E[n++]<<b,b+=8,h+=E[n++]<<b,b+=8),g=w[h&_];i:for(;;){if(h>>>=v=g>>>24,b-=v,!(16&(v=g>>>16&255))){if(0==(64&v)){g=w[(65535&g)+(h&(1<<v)-1)];continue i}e.msg="invalid distance code",i.mode=30;break e}if(x=65535&g,b<(v&=15)&&(h+=E[n++]<<b,(b+=8)<v&&(h+=E[n++]<<b,b+=8)),f<(x+=h&(1<<v)-1)){e.msg="invalid distance too far back",i.mode=30;break e}if(h>>>=v,b-=v,(v=r-o)<x){if(d<(v=x-v)&&i.sane){e.msg="invalid distance too far back",i.mode=30;break e}if(S=u,(y=0)===c){if(y+=l-v,v<p){for(p-=v;Z[r++]=u[y++],--v;);y=r-x,S=Z}}else if(c<v){if(y+=l+c-v,(v-=c)<p){for(p-=v;Z[r++]=u[y++],--v;);if(y=0,c<p){for(p-=v=c;Z[r++]=u[y++],--v;);y=r-x,S=Z}}}else if(y+=c-v,v<p){for(p-=v;Z[r++]=u[y++],--v;);y=r-x,S=Z}for(;2<p;)Z[r++]=S[y++],Z[r++]=S[y++],Z[r++]=S[y++],p-=3;p&&(Z[r++]=S[y++],1<p&&(Z[r++]=S[y++]))}else{for(y=r-x;Z[r++]=Z[y++],Z[r++]=Z[y++],Z[r++]=Z[y++],2<(p-=3););p&&(Z[r++]=Z[y++],1<p&&(Z[r++]=Z[y++]))}break}}break}}while(n<a&&r<s);n-=p=b>>3,h&=(1<<(b-=p<<3))-1,e.next_in=n,e.next_out=r,e.avail_in=n<a?a-n+5:5-(n-a),e.avail_out=r<s?s-r+257:257-(r-s),i.hold=h,i.bits=b}},{}],8:[function(e,t,i){"use strict";var z=e("../utils/common"),R=e("./adler32"),N=e("./crc32"),O=e("./inffast"),C=e("./inftrees"),I=1,D=2,T=0,U=-2,F=1,n=852,a=592;function L(e){return(e>>>24&255)+(e>>>8&65280)+((65280&e)<<8)+((255&e)<<24)}function r(){this.mode=0,this.last=!1,this.wrap=0,this.havedict=!1,this.flags=0,this.dmax=0,this.check=0,this.total=0,this.head=null,this.wbits=0,this.wsize=0,this.whave=0,this.wnext=0,this.window=null,this.hold=0,this.bits=0,this.length=0,this.offset=0,this.extra=0,this.lencode=null,this.distcode=null,this.lenbits=0,this.distbits=0,this.ncode=0,this.nlen=0,this.ndist=0,this.have=0,this.next=null,this.lens=new z.Buf16(320),this.work=new z.Buf16(288),this.lendyn=null,this.distdyn=null,this.sane=0,this.back=0,this.was=0}function o(e){var t;return e&&e.state?(t=e.state,e.total_in=e.total_out=t.total=0,e.msg="",t.wrap&&(e.adler=1&t.wrap),t.mode=F,t.last=0,t.havedict=0,t.dmax=32768,t.head=null,t.hold=0,t.bits=0,t.lencode=t.lendyn=new z.Buf32(n),t.distcode=t.distdyn=new z.Buf32(a),t.sane=1,t.back=-1,T):U}function s(e){var t;return e&&e.state?((t=e.state).wsize=0,t.whave=0,t.wnext=0,o(e)):U}function f(e,t){var i,n;return e&&e.state?(n=e.state,t<0?(i=0,t=-t):(i=1+(t>>4),t<48&&(t&=15)),t&&(t<8||15<t)?U:(null!==n.window&&n.wbits!==t&&(n.window=null),n.wrap=i,n.wbits=t,s(e))):U}function l(e,t){var i,n;return e?(n=new r,(e.state=n).window=null,(i=f(e,t))!==T&&(e.state=null),i):U}var d,c,u=!0;function H(e){if(u){var t;for(d=new z.Buf32(512),c=new z.Buf32(32),t=0;t<144;)e.lens[t++]=8;for(;t<256;)e.lens[t++]=9;for(;t<280;)e.lens[t++]=7;for(;t<288;)e.lens[t++]=8;for(C(I,e.lens,0,288,d,0,e.work,{bits:9}),t=0;t<32;)e.lens[t++]=5;C(D,e.lens,0,32,c,0,e.work,{bits:5}),u=!1}e.lencode=d,e.lenbits=9,e.distcode=c,e.distbits=5}function j(e,t,i,n){var a,r=e.state;return null===r.window&&(r.wsize=1<<r.wbits,r.wnext=0,r.whave=0,r.window=new z.Buf8(r.wsize)),n>=r.wsize?(z.arraySet(r.window,t,i-r.wsize,r.wsize,0),r.wnext=0,r.whave=r.wsize):(n<(a=r.wsize-r.wnext)&&(a=n),z.arraySet(r.window,t,i-n,a,r.wnext),(n-=a)?(z.arraySet(r.window,t,i-n,n,0),r.wnext=n,r.whave=r.wsize):(r.wnext+=a,r.wnext===r.wsize&&(r.wnext=0),r.whave<r.wsize&&(r.whave+=a))),0}i.inflateReset=s,i.inflateReset2=f,i.inflateResetKeep=o,i.inflateInit=function(e){return l(e,15)},i.inflateInit2=l,i.inflate=function(e,t){var i,n,a,r,o,s,f,l,d,c,u,h,b,m,w,k,_,g,v,p,x,y,S,E,Z=0,B=new z.Buf8(4),A=[16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15];if(!e||!e.state||!e.output||!e.input&&0!==e.avail_in)return U;12===(i=e.state).mode&&(i.mode=13),o=e.next_out,a=e.output,f=e.avail_out,r=e.next_in,n=e.input,s=e.avail_in,l=i.hold,d=i.bits,c=s,u=f,y=T;e:for(;;)switch(i.mode){case F:if(0===i.wrap){i.mode=13;break}for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(2&i.wrap&&35615===l){B[i.check=0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0),d=l=0,i.mode=2;break}if(i.flags=0,i.head&&(i.head.done=!1),!(1&i.wrap)||(((255&l)<<8)+(l>>8))%31){e.msg="incorrect header check",i.mode=30;break}if(8!=(15&l)){e.msg="unknown compression method",i.mode=30;break}if(d-=4,x=8+(15&(l>>>=4)),0===i.wbits)i.wbits=x;else if(x>i.wbits){e.msg="invalid window size",i.mode=30;break}i.dmax=1<<x,e.adler=i.check=1,i.mode=512&l?10:12,d=l=0;break;case 2:for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(i.flags=l,8!=(255&i.flags)){e.msg="unknown compression method",i.mode=30;break}if(57344&i.flags){e.msg="unknown header flags set",i.mode=30;break}i.head&&(i.head.text=l>>8&1),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0,i.mode=3;case 3:for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.head&&(i.head.time=l),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,B[2]=l>>>16&255,B[3]=l>>>24&255,i.check=N(i.check,B,4,0)),d=l=0,i.mode=4;case 4:for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.head&&(i.head.xflags=255&l,i.head.os=l>>8),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0,i.mode=5;case 5:if(1024&i.flags){for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.length=l,i.head&&(i.head.extra_len=l),512&i.flags&&(B[0]=255&l,B[1]=l>>>8&255,i.check=N(i.check,B,2,0)),d=l=0}else i.head&&(i.head.extra=null);i.mode=6;case 6:if(1024&i.flags&&(s<(h=i.length)&&(h=s),h&&(i.head&&(x=i.head.extra_len-i.length,i.head.extra||(i.head.extra=new Array(i.head.extra_len)),z.arraySet(i.head.extra,n,r,h,x)),512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,i.length-=h),i.length))break e;i.length=0,i.mode=7;case 7:if(2048&i.flags){if(0===s)break e;for(h=0;x=n[r+h++],i.head&&x&&i.length<65536&&(i.head.name+=String.fromCharCode(x)),x&&h<s;);if(512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,x)break e}else i.head&&(i.head.name=null);i.length=0,i.mode=8;case 8:if(4096&i.flags){if(0===s)break e;for(h=0;x=n[r+h++],i.head&&x&&i.length<65536&&(i.head.comment+=String.fromCharCode(x)),x&&h<s;);if(512&i.flags&&(i.check=N(i.check,n,h,r)),s-=h,r+=h,x)break e}else i.head&&(i.head.comment=null);i.mode=9;case 9:if(512&i.flags){for(;d<16;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l!==(65535&i.check)){e.msg="header crc mismatch",i.mode=30;break}d=l=0}i.head&&(i.head.hcrc=i.flags>>9&1,i.head.done=!0),e.adler=i.check=0,i.mode=12;break;case 10:for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}e.adler=i.check=L(l),d=l=0,i.mode=11;case 11:if(0===i.havedict)return e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,2;e.adler=i.check=1,i.mode=12;case 12:if(5===t||6===t)break e;case 13:if(i.last){l>>>=7&d,d-=7&d,i.mode=27;break}for(;d<3;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}switch(i.last=1&l,d-=1,3&(l>>>=1)){case 0:i.mode=14;break;case 1:if(H(i),i.mode=20,6!==t)break;l>>>=2,d-=2;break e;case 2:i.mode=17;break;case 3:e.msg="invalid block type",i.mode=30}l>>>=2,d-=2;break;case 14:for(l>>>=7&d,d-=7&d;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if((65535&l)!=(l>>>16^65535)){e.msg="invalid stored block lengths",i.mode=30;break}if(i.length=65535&l,d=l=0,i.mode=15,6===t)break e;case 15:i.mode=16;case 16:if(h=i.length){if(s<h&&(h=s),f<h&&(h=f),0===h)break e;z.arraySet(a,n,r,h,o),s-=h,r+=h,f-=h,o+=h,i.length-=h;break}i.mode=12;break;case 17:for(;d<14;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(i.nlen=257+(31&l),l>>>=5,d-=5,i.ndist=1+(31&l),l>>>=5,d-=5,i.ncode=4+(15&l),l>>>=4,d-=4,286<i.nlen||30<i.ndist){e.msg="too many length or distance symbols",i.mode=30;break}i.have=0,i.mode=18;case 18:for(;i.have<i.ncode;){for(;d<3;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.lens[A[i.have++]]=7&l,l>>>=3,d-=3}for(;i.have<19;)i.lens[A[i.have++]]=0;if(i.lencode=i.lendyn,i.lenbits=7,S={bits:i.lenbits},y=C(0,i.lens,0,19,i.lencode,0,i.work,S),i.lenbits=S.bits,y){e.msg="invalid code lengths set",i.mode=30;break}i.have=0,i.mode=19;case 19:for(;i.have<i.nlen+i.ndist;){for(;k=(Z=i.lencode[l&(1<<i.lenbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(_<16)l>>>=w,d-=w,i.lens[i.have++]=_;else{if(16===_){for(E=w+2;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l>>>=w,d-=w,0===i.have){e.msg="invalid bit length repeat",i.mode=30;break}x=i.lens[i.have-1],h=3+(3&l),l>>>=2,d-=2}else if(17===_){for(E=w+3;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}d-=w,x=0,h=3+(7&(l>>>=w)),l>>>=3,d-=3}else{for(E=w+7;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}d-=w,x=0,h=11+(127&(l>>>=w)),l>>>=7,d-=7}if(i.have+h>i.nlen+i.ndist){e.msg="invalid bit length repeat",i.mode=30;break}for(;h--;)i.lens[i.have++]=x}}if(30===i.mode)break;if(0===i.lens[256]){e.msg="invalid code -- missing end-of-block",i.mode=30;break}if(i.lenbits=9,S={bits:i.lenbits},y=C(I,i.lens,0,i.nlen,i.lencode,0,i.work,S),i.lenbits=S.bits,y){e.msg="invalid literal/lengths set",i.mode=30;break}if(i.distbits=6,i.distcode=i.distdyn,S={bits:i.distbits},y=C(D,i.lens,i.nlen,i.ndist,i.distcode,0,i.work,S),i.distbits=S.bits,y){e.msg="invalid distances set",i.mode=30;break}if(i.mode=20,6===t)break e;case 20:i.mode=21;case 21:if(6<=s&&258<=f){e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,O(e,u),o=e.next_out,a=e.output,f=e.avail_out,r=e.next_in,n=e.input,s=e.avail_in,l=i.hold,d=i.bits,12===i.mode&&(i.back=-1);break}for(i.back=0;k=(Z=i.lencode[l&(1<<i.lenbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(k&&0==(240&k)){for(g=w,v=k,p=_;k=(Z=i.lencode[p+((l&(1<<g+v)-1)>>g)])>>>16&255,_=65535&Z,!(g+(w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}l>>>=g,d-=g,i.back+=g}if(l>>>=w,d-=w,i.back+=w,i.length=_,0===k){i.mode=26;break}if(32&k){i.back=-1,i.mode=12;break}if(64&k){e.msg="invalid literal/length code",i.mode=30;break}i.extra=15&k,i.mode=22;case 22:if(i.extra){for(E=i.extra;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.length+=l&(1<<i.extra)-1,l>>>=i.extra,d-=i.extra,i.back+=i.extra}i.was=i.length,i.mode=23;case 23:for(;k=(Z=i.distcode[l&(1<<i.distbits)-1])>>>16&255,_=65535&Z,!((w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(0==(240&k)){for(g=w,v=k,p=_;k=(Z=i.distcode[p+((l&(1<<g+v)-1)>>g)])>>>16&255,_=65535&Z,!(g+(w=Z>>>24)<=d);){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}l>>>=g,d-=g,i.back+=g}if(l>>>=w,d-=w,i.back+=w,64&k){e.msg="invalid distance code",i.mode=30;break}i.offset=_,i.extra=15&k,i.mode=24;case 24:if(i.extra){for(E=i.extra;d<E;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}i.offset+=l&(1<<i.extra)-1,l>>>=i.extra,d-=i.extra,i.back+=i.extra}if(i.offset>i.dmax){e.msg="invalid distance too far back",i.mode=30;break}i.mode=25;case 25:if(0===f)break e;if(h=u-f,i.offset>h){if((h=i.offset-h)>i.whave&&i.sane){e.msg="invalid distance too far back",i.mode=30;break}h>i.wnext?(h-=i.wnext,b=i.wsize-h):b=i.wnext-h,h>i.length&&(h=i.length),m=i.window}else m=a,b=o-i.offset,h=i.length;for(f<h&&(h=f),f-=h,i.length-=h;a[o++]=m[b++],--h;);0===i.length&&(i.mode=21);break;case 26:if(0===f)break e;a[o++]=i.length,f--,i.mode=21;break;case 27:if(i.wrap){for(;d<32;){if(0===s)break e;s--,l|=n[r++]<<d,d+=8}if(u-=f,e.total_out+=u,i.total+=u,u&&(e.adler=i.check=i.flags?N(i.check,a,u,o-u):R(i.check,a,u,o-u)),u=f,(i.flags?l:L(l))!==i.check){e.msg="incorrect data check",i.mode=30;break}d=l=0}i.mode=28;case 28:if(i.wrap&&i.flags){for(;d<32;){if(0===s)break e;s--,l+=n[r++]<<d,d+=8}if(l!==(4294967295&i.total)){e.msg="incorrect length check",i.mode=30;break}d=l=0}i.mode=29;case 29:y=1;break e;case 30:y=-3;break e;case 31:return-4;case 32:default:return U}return e.next_out=o,e.avail_out=f,e.next_in=r,e.avail_in=s,i.hold=l,i.bits=d,(i.wsize||u!==e.avail_out&&i.mode<30&&(i.mode<27||4!==t))&&j(e,e.output,e.next_out,u-e.avail_out)?(i.mode=31,-4):(c-=e.avail_in,u-=e.avail_out,e.total_in+=c,e.total_out+=u,i.total+=u,i.wrap&&u&&(e.adler=i.check=i.flags?N(i.check,a,u,e.next_out-u):R(i.check,a,u,e.next_out-u)),e.data_type=i.bits+(i.last?64:0)+(12===i.mode?128:0)+(20===i.mode||15===i.mode?256:0),(0===c&&0===u||4===t)&&y===T&&(y=-5),y)},i.inflateEnd=function(e){if(!e||!e.state)return U;var t=e.state;return t.window&&(t.window=null),e.state=null,T},i.inflateGetHeader=function(e,t){var i;return e&&e.state?0==(2&(i=e.state).wrap)?U:((i.head=t).done=!1,T):U},i.inflateSetDictionary=function(e,t){var i,n=t.length;return e&&e.state?0!==(i=e.state).wrap&&11!==i.mode?U:11===i.mode&&R(1,t,n,0)!==i.check?-3:j(e,t,n,n)?(i.mode=31,-4):(i.havedict=1,T):U},i.inflateInfo="pako inflate (from Nodeca project)"},{"../utils/common":1,"./adler32":3,"./crc32":5,"./inffast":7,"./inftrees":9}],9:[function(e,t,i){"use strict";var I=e("../utils/common"),D=[3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258,0,0],T=[16,16,16,16,16,16,16,16,17,17,17,17,18,18,18,18,19,19,19,19,20,20,20,20,21,21,21,21,16,72,78],U=[1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577,0,0],F=[16,16,16,16,17,17,18,18,19,19,20,20,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,29,29,64,64];t.exports=function(e,t,i,n,a,r,o,s){var f,l,d,c,u,h,b,m,w,k=s.bits,_=0,g=0,v=0,p=0,x=0,y=0,S=0,E=0,Z=0,B=0,A=null,z=0,R=new I.Buf16(16),N=new I.Buf16(16),O=null,C=0;for(_=0;_<=15;_++)R[_]=0;for(g=0;g<n;g++)R[t[i+g]]++;for(x=k,p=15;1<=p&&0===R[p];p--);if(p<x&&(x=p),0===p)return a[r++]=20971520,a[r++]=20971520,s.bits=1,0;for(v=1;v<p&&0===R[v];v++);for(x<v&&(x=v),_=E=1;_<=15;_++)if(E<<=1,(E-=R[_])<0)return-1;if(0<E&&(0===e||1!==p))return-1;for(N[1]=0,_=1;_<15;_++)N[_+1]=N[_]+R[_];for(g=0;g<n;g++)0!==t[i+g]&&(o[N[t[i+g]]++]=g);if(0===e?(A=O=o,h=19):1===e?(A=D,z-=257,O=T,C-=257,h=256):(A=U,O=F,h=-1),_=v,u=r,S=g=B=0,d=-1,c=(Z=1<<(y=x))-1,1===e&&852<Z||2===e&&592<Z)return 1;for(;;){for(b=_-S,o[g]<h?(m=0,w=o[g]):o[g]>h?(m=O[C+o[g]],w=A[z+o[g]]):(m=96,w=0),f=1<<_-S,v=l=1<<y;a[u+(B>>S)+(l-=f)]=b<<24|m<<16|w|0,0!==l;);for(f=1<<_-1;B&f;)f>>=1;if(0!==f?(B&=f-1,B+=f):B=0,g++,0==--R[_]){if(_===p)break;_=t[i+o[g]]}if(x<_&&(B&c)!==d){for(0===S&&(S=x),u+=v,E=1<<(y=_-S);y+S<p&&!((E-=R[y+S])<=0);)y++,E<<=1;if(Z+=1<<y,1===e&&852<Z||2===e&&592<Z)return 1;a[d=B&c]=x<<24|y<<16|u-r|0}}return 0!==B&&(a[u+B]=_-S<<24|64<<16|0),s.bits=x,0}},{"../utils/common":1}],10:[function(e,t,i){"use strict";t.exports={2:"need dictionary",1:"stream end",0:"","-1":"file error","-2":"stream error","-3":"data error","-4":"insufficient memory","-5":"buffer error","-6":"incompatible version"}},{}],11:[function(e,t,i){"use strict";t.exports=function(){this.input=null,this.next_in=0,this.avail_in=0,this.total_in=0,this.output=null,this.next_out=0,this.avail_out=0,this.total_out=0,this.msg="",this.state=null,this.data_type=2,this.adler=0}},{}],"/lib/inflate.js":[function(e,t,i){"use strict";var c=e("./zlib/inflate"),u=e("./utils/common"),h=e("./utils/strings"),b=e("./zlib/constants"),n=e("./zlib/messages"),a=e("./zlib/zstream"),r=e("./zlib/gzheader"),m=Object.prototype.toString;function o(e){if(!(this instanceof o))return new o(e);this.options=u.assign({chunkSize:16384,windowBits:0,to:""},e||{});var t=this.options;t.raw&&0<=t.windowBits&&t.windowBits<16&&(t.windowBits=-t.windowBits,0===t.windowBits&&(t.windowBits=-15)),!(0<=t.windowBits&&t.windowBits<16)||e&&e.windowBits||(t.windowBits+=32),15<t.windowBits&&t.windowBits<48&&0==(15&t.windowBits)&&(t.windowBits|=15),this.err=0,this.msg="",this.ended=!1,this.chunks=[],this.strm=new a,this.strm.avail_out=0;var i=c.inflateInit2(this.strm,t.windowBits);if(i!==b.Z_OK)throw new Error(n[i]);if(this.header=new r,c.inflateGetHeader(this.strm,this.header),t.dictionary&&("string"==typeof t.dictionary?t.dictionary=h.string2buf(t.dictionary):"[object ArrayBuffer]"===m.call(t.dictionary)&&(t.dictionary=new Uint8Array(t.dictionary)),t.raw&&(i=c.inflateSetDictionary(this.strm,t.dictionary))!==b.Z_OK))throw new Error(n[i])}function s(e,t){var i=new o(t);if(i.push(e,!0),i.err)throw i.msg||n[i.err];return i.result}o.prototype.push=function(e,t){var i,n,a,r,o,s=this.strm,f=this.options.chunkSize,l=this.options.dictionary,d=!1;if(this.ended)return!1;n=t===~~t?t:!0===t?b.Z_FINISH:b.Z_NO_FLUSH,"string"==typeof e?s.input=h.binstring2buf(e):"[object ArrayBuffer]"===m.call(e)?s.input=new Uint8Array(e):s.input=e,s.next_in=0,s.avail_in=s.input.length;do{if(0===s.avail_out&&(s.output=new u.Buf8(f),s.next_out=0,s.avail_out=f),(i=c.inflate(s,b.Z_NO_FLUSH))===b.Z_NEED_DICT&&l&&(i=c.inflateSetDictionary(this.strm,l)),i===b.Z_BUF_ERROR&&!0===d&&(i=b.Z_OK,d=!1),i!==b.Z_STREAM_END&&i!==b.Z_OK)return this.onEnd(i),!(this.ended=!0);s.next_out&&(0!==s.avail_out&&i!==b.Z_STREAM_END&&(0!==s.avail_in||n!==b.Z_FINISH&&n!==b.Z_SYNC_FLUSH)||("string"===this.options.to?(a=h.utf8border(s.output,s.next_out),r=s.next_out-a,o=h.buf2string(s.output,a),s.next_out=r,s.avail_out=f-r,r&&u.arraySet(s.output,s.output,a,r,0),this.onData(o)):this.onData(u.shrinkBuf(s.output,s.next_out)))),0===s.avail_in&&0===s.avail_out&&(d=!0)}while((0<s.avail_in||0===s.avail_out)&&i!==b.Z_STREAM_END);return i===b.Z_STREAM_END&&(n=b.Z_FINISH),n===b.Z_FINISH?(i=c.inflateEnd(this.strm),this.onEnd(i),this.ended=!0,i===b.Z_OK):n!==b.Z_SYNC_FLUSH||(this.onEnd(b.Z_OK),!(s.avail_out=0))},o.prototype.onData=function(e){this.chunks.push(e)},o.prototype.onEnd=function(e){e===b.Z_OK&&("string"===this.options.to?this.result=this.chunks.join(""):this.result=u.flattenChunks(this.chunks)),this.chunks=[],this.err=e,this.msg=this.strm.msg},i.Inflate=o,i.inflate=s,i.inflateRaw=function(e,t){return(t=t||{}).raw=!0,s(e,t)},i.ungzip=s},{"./utils/common":1,"./utils/strings":2,"./zlib/constants":4,"./zlib/gzheader":6,"./zlib/inflate":8,"./zlib/messages":10,"./zlib/zstream":11}]},{},[])("/lib/inflate.js")});
+</script>
+<script>/* All response text stays on this device. The calling page provides fixed, non-personal IDs. */
+function paperNotebook({units,header,scope,fields,describe,title,refresh,footer,groups=[],onEnter}){
+ const by=id=>document.getElementById(id);
+ const prefix='yuwen.class.v1.'+scope+'.',enabled=prefix+'device';
+ const labelAccess=scope==='read'?'课文对读':'真题练习';
+ const local={
+  get(k){try{return localStorage.getItem(k)}catch{return null}},
+  set(k,v){try{if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);return localStorage.getItem(k)===v}catch{return false}},
+  all(){try{return Object.keys(localStorage).filter(k=>k.startsWith(prefix+'draft.'))}catch{return []}}
+ };
+ let retain=local.get(enabled)==='yes',dirty=false,nextFlush=0;
+ const lines=units.map((u,i)=>{
+  const f=fields(u);
+  return {u,f,id:prefix+'draft.'+u.id,status:'empty',touched:false,prev:null,variant:u.querySelector('select'),flag:u.querySelector('[data-mark]'),group:groups[i]||u.id}
+ });
+ const total=new Set(lines.map(o=>o.group)).size;
+ const chooses=total<lines.length;
+ header.insertAdjacentHTML('beforeend','<div class="padBar noPrint"><div class="padProgress"><strong id="padCount" role="status"></strong><progress id="padMeter" aria-label="已填写进度"></progress></div><div class="padActions"><button type="button" id="padGo">继续作答</button><button type="button" id="padExport">导出作答</button><button type="button" id="padPref" aria-expanded="false" aria-controls="padPrefs">草稿设置</button></div></div><div id="padPrefs" class="noPrint" hidden><label><input id="padKeep" type="checkbox"> 在此浏览器自动保存'+labelAccess+'草稿</label><p>仅在自己的设备上开启。使用此浏览器的人也能看到草稿。同一道题再次出现时，会带回上次的作答。清除网站数据会删除记录，交作业前请导出。</p><button type="button" id="padErase">删除此设备上的'+labelAccess+'草稿</button></div><p id="padMsg" class="noPrint" role="status" aria-live="polite"></p>');
+ const msg=by('padMsg'),keep=by('padKeep'),meter=by('padMeter');
+ const tip=()=>{msg.textContent=retain?'本机自动保存已开。答题内容只保存在这个浏览器，请另行交给老师。':'作答只保留在当前页面。关闭前请导出，或在自己的设备上开启自动保存。'};
+ keep.checked=retain;tip();
+ const has=({f})=>f.some(n=>n.value.trim());
+ function update(i){
+  const o=lines[i],n=o.f.filter(f=>f.value.trim()).length;
+  o.status=n===0?'empty':n===o.f.length?'done':'half';
+  o.u.dataset.filled=o.status;
+  const k=o.u.querySelector('.padFlag');
+  if(k){k.textContent=n?(n===o.f.length?'已填':'已填 '+n+' / '+o.f.length):'未填'}
+  o.f.forEach(f=>{if(f.nextElementSibling?.classList.contains('response'))f.nextElementSibling.textContent=f.value});
+  return n
+ }
+ function counts(){
+  const answered=new Set(lines.filter(x=>x.status==='done').map(o=>o.group));
+  const n=answered.size,started=lines.filter(x=>x.status==='half').length;
+  for(const o of lines){
+   const skip=chooses&&answered.has(o.group)&&o.status==='empty';
+   if(o.skip!==skip){
+    o.skip=skip;o.u.toggleAttribute('data-optional',skip);
+    const k=o.u.querySelector('.padFlag');if(k&&o.status==='empty')k.textContent=skip?'同组已答':'未填'
+   }
+  }
+  meter.max=total;meter.value=n;
+  by('padCount').textContent=(chooses?'已填（选做合并） ':'已填写 ')+n+' / '+total+(started?'　进行中 '+started:'');
+  const left=n<total;
+  by('padGo').textContent=left?'继续作答':'回看作答';
+  by('padExport').disabled=!n&&!started;
+  refresh?.(lines,n,total)
+ }
+ function syncLine(o){
+  if(o.variant)o.u.querySelectorAll('.version').forEach((v,j)=>v.hidden=j!==+o.variant.value);
+  if(o.flag){
+   const marked=o.u.hasAttribute('data-marked');
+   o.flag.setAttribute('aria-pressed',String(marked));
+   o.flag.textContent=marked?'取消复查':'标记复查'
+  }
+ }
+ function load(o,i){
+  const raw=local.get(o.id);
+  o.prev=raw;
+  if(raw&&retain){
+   try{
+    const {a,v,m}=JSON.parse(raw);
+    if(Array.isArray(a)&&a.length===o.f.length&&a.every(x=>typeof x==='string'&&x.length<=100000)){
+     a.forEach((s,j)=>{o.f[j].value=s});
+     if(o.variant&&Number.isInteger(v)&&v>=0&&v<o.variant.options.length)o.variant.value=String(v);
+     if(o.flag)o.u.toggleAttribute('data-marked',m===true);
+    }
+   }catch{}
+  }
+  syncLine(o);update(i)
+ }
+ function flush(){
+  clearTimeout(nextFlush);
+  if(!retain)return;
+  if(local.get(enabled)!=='yes'){
+   retain=keep.checked=false;msg.textContent='另一窗口已关闭自动保存。请先导出本页作答。';return
+  }
+  let conflict=false,full=false;
+  for(const o of lines){
+   if(!o.touched)continue;
+   if(local.get(o.id)!==o.prev){conflict=true;continue}
+   const v=o.variant?+o.variant.value:0,m=!!o.flag&&o.u.hasAttribute('data-marked');
+   const next=has(o)||v||m?JSON.stringify({a:o.f.map(f=>f.value),v,m,t:Date.now()}):null;
+   if(local.set(o.id,next)){o.touched=false;o.prev=next}else full=true
+  }
+  dirty=conflict||full;
+  const s=conflict?'另一窗口改过同一题，为防止覆盖，本页草稿未保存。请导出后核对。':full?'浏览器没有保存成功，请立即导出本页作答。':'已在本机保存草稿。答案不会自动提交。';
+  if(s!==msg.textContent)msg.textContent=s;
+  for(const o of lines)if(o.touched||o.u.contains(document.activeElement)||o.feedback){
+   const status=o.u.querySelector('.feedback');
+   if(status)status.textContent=s;o.feedback=false
+  }
+ }
+ function edited(o,i){
+  o.touched=true;o.feedback=true;dirty=true;update(i);counts();
+  const out=o.u.querySelector('.feedback');if(out)out.textContent=retain?'等待保存到本机…':'请在关闭前复制或导出作答。';
+  if(retain){clearTimeout(nextFlush); nextFlush=setTimeout(flush,450)}
+ }
+ lines.forEach((o,i)=>{
+  load(o,i);
+  if(o.variant){
+   const el=o.variant;
+   el.addEventListener('change',()=>{
+    const last=[...o.u.querySelectorAll('.version')].findIndex(v=>!v.hidden);
+    if(has(o)&&!confirm('切换默写版本会保留原作答，请核对题面。继续切换吗？')){el.value=String(Math.max(last,0));return}
+    syncLine(o);edited(o,i)
+   })
+  }
+  if(o.flag)o.flag.addEventListener('click',()=>{o.u.toggleAttribute('data-marked');syncLine(o);edited(o,i)});
+  o.f.forEach(f=>{
+   f.addEventListener('input',()=>edited(o,i));
+   f.addEventListener('change',()=>{if(retain)flush()});
+  })
+ });
+ counts();
+ by('padPref').onclick=()=>{
+  by('padPrefs').hidden=!by('padPrefs').hidden;
+  by('padPref').setAttribute('aria-expanded',String(!by('padPrefs').hidden));
+ };
+ keep.onchange=()=>{
+  if(!keep.checked){
+   flush();
+   if(!local.set(enabled,null)){keep.checked=true;msg.textContent='未能关闭存储权限，可在浏览器设置中清除本网站的数据。';return}
+   retain=false;tip();msg.textContent+=' 旧草稿仍在本机，需要时可删除。';return
+  }
+  if(!local.set(enabled,'yes')){keep.checked=false;msg.textContent='此浏览器不允许保存，请用“导出作答”留存。';return}
+  retain=true;
+  lines.forEach((o,i)=>{if(!o.touched&&!has(o))load(o,i);else o.touched=true});
+  counts();flush();
+ };
+ by('padErase').onclick=()=>{
+  if(!confirm('删除这个浏览器内所有“'+labelAccess+'”草稿并关闭自动保存？当前页面仍可导出。'))return;
+  clearTimeout(nextFlush);
+  if(!local.set(enabled,null)){msg.textContent='未能删除，请在浏览器设置中清除本网站的数据。';return}
+  retain=keep.checked=false;
+  const ok=local.all().map(k=>local.set(k,null)).every(Boolean);
+  lines.forEach(o=>{o.prev=null;o.touched=has(o)});
+  dirty=lines.some(has);msg.textContent=ok?'已删除本机草稿并关闭自动保存。当前页面的作答会在关闭后消失。':'部分草稿未能删除，可在浏览器设置中清除网站数据。'
+ };
+ function enter(i){
+  const o=lines[i];if(!o)return;
+  if(o.u.tagName==='DETAILS')o.u.open=true;
+  if(o.u.hidden||o.u.parentElement.hidden)footer?.();
+  if(onEnter){onEnter(i);return}
+  o.u.scrollIntoView({block:'start'});
+  (o.u.querySelector('summary')||o.f.find(f=>!f.value.trim())||o.f[0]).focus({preventScroll:true})
+ }
+ by('padGo').onclick=()=>{
+  const visible=o=>!o.u.hidden&&!o.u.parentElement.hidden;
+  let k=lines.findIndex(o=>o.u.open&&!o.skip&&o.status!=='done'&&visible(o));
+  if(k<0)k=lines.findIndex(o=>o.status==='half'&&visible(o));
+  if(k<0)k=lines.findIndex(o=>o.status==='empty'&&!o.skip&&visible(o));
+  if(k<0)k=lines.findIndex(o=>o.u.hasAttribute('data-marked')&&visible(o));
+  if(k<0)k=lines.findIndex(visible);
+  enter(Math.max(0,k))
+ };
+ const snapshot=()=>[title,'',...lines.flatMap((o,i)=>has(o)?[describe(o,i),'']:[])].join('\n');
+ const dialog=document.createElement('dialog');dialog.id='padSheet';dialog.setAttribute('aria-labelledby','padHeading');
+ dialog.innerHTML='<div class="padTitle"><h2 id="padHeading">导出作答</h2><button type="button" id="padClose">关闭</button></div><p>只导出已经填写的题目。可以复制到微信，或保存为文本文件。</p><textarea id="padPreview" readonly aria-label="作答内容" rows="9"></textarea><div class="padActions"><button type="button" id="padCopy">复制全部作答</button><button type="button" id="padSave">保存为文本</button></div><p role="status" id="padResult"></p>';
+ document.body.appendChild(dialog);
+ by('padExport').onclick=()=>{
+  const f=by('padPreview');f.value=snapshot();by('padResult').textContent='';
+  if(dialog.showModal)dialog.showModal();else dialog.setAttribute('open','')
+ };
+ by('padClose').onclick=()=>{if(dialog.close)dialog.close();else dialog.removeAttribute('open')};
+ dialog.addEventListener('close',()=>{by('padPreview').value=''});
+ by('padCopy').onclick=async()=>{
+  let t=by('padPreview');
+  try{await navigator.clipboard.writeText(t.value);dirty=false;by('padResult').textContent='已复制。请粘贴到需要交作业的地方。'}
+  catch{t.focus();t.select();t.setSelectionRange(0,t.value.length);by('padResult').textContent='已选中，请长按或使用系统的复制命令。'}
+ };
+ by('padSave').onclick=()=>{
+  const b=new Blob(['\ufeff'+by('padPreview').value.replace(/\r?\n/g,'\r\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=title+'·作答.txt';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);by('padResult').textContent='请核对下载列表。微信内下载不便时可复制。'
+ };
+ window.addEventListener('pagehide',flush);
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirty)flush()});
+ window.addEventListener('beforeunload',e=>{if(dirty)flush();if(dirty&&lines.some(has)){e.preventDefault();e.returnValue=''}});
+ return {enter,counts,flush}
+}
+
+
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const html=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const rootA='https://ellison-zhou.github.io/yuwen-classroom/',rootB='https://yuwen-2017-2026.kongcartier.chatgpt.site/';
+const mirror=location.origin===new URL(rootA).origin?rootB:location.origin===new URL(rootB).origin?rootA:'';
+const end=[44, 114, 237, 281, 406, 495, 618, 755, 878, 901, 1001, 1069, 1140, 1163, 1213, 1352, 1444, 1492, 1586, 1610, 1678, 1750];
+const maxTasks=32;
+const step=async(raw,k)=>{
+ const key=await crypto.subtle.importKey('raw',k,'AES-GCM',false,['decrypt']);
+ const un=await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12));
+ return JSON.parse(new TextDecoder().decode(pako.ungzip(new Uint8Array(un))))
+};
+const from64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
+const valid=s=>/^w1\.[0-9]{2}\.[A-Za-z0-9_-]{24,768}$/.test(s)&&s.length===6+24*Number(s.slice(3,5));
+async function readBlock(j){
+ for(let i=0;i<2;i++){
+  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),17000);
+  try{
+   const resp=await fetch('ex1/'+j+'.bin',{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:i?'reload':'default'});
+   if(!resp.ok)throw Error('load');
+   const a=await resp.arrayBuffer(),v=new DataView(a),n=v.getUint32(0);
+   if(!n||n>1024)throw Error('block');
+   let off=4;const parts=[];
+   for(let l=0;l<n;l++){
+    const size=v.getUint32(off);off+=4;
+    parts.push(new Uint8Array(a,off,size));off+=size
+   }
+   if(off!==a.byteLength)throw Error('block');
+   return parts
+  }catch{if(i===1)throw Error('offline')}finally{clearTimeout(t)}
+ }
+}
+async function decode(code){
+ const data=from64(code.slice(6));
+ const blocks=new Map(),items=[],seen=new Set(),shared=new Map();
+ for(let i=0;i<data.length;i+=18){
+  const id=data[i]*256+data[i+1],j=Math.floor(id/1024),slot=id%1024;
+  if(j>=end.length||seen.has(id))throw Error('bad');
+  items.push({j,slot,key:data.slice(i+2,i+18)});seen.add(id)
+ }
+ if(!items.length||items.length>maxTasks)throw Error('bad');
+ const pending=[...new Set(items.map(e=>e.j))];
+ let finished=0;const total=pending.length;
+ const worker=async()=>{
+  while(pending.length){
+   const j=pending.shift();
+   blocks.set(j,await readBlock(j));
+   $('loadMsg').textContent='材料加载中　'+(++finished)+' / '+total
+  }
+ };
+ await Promise.all([worker(),worker(),worker()]);
+ return Promise.all(items.map(async({j,slot,key})=>{
+  const pack=blocks.get(j);if(!pack?.[slot])throw Error('bad');
+  const r=await step(pack[slot],key);
+  if(!Number.isInteger(r.i)||r.i<(end[j-1]||0)||r.i>=end[j]||!r.fields?.length)throw Error('bad');
+  if(r.reading){
+   const key=j+'-'+r.reading[0];
+   if(!shared.has(key))shared.set(key,step(pack[r.reading[0]],from64(r.reading[1])));
+   r.mat=await shared.get(key);delete r.reading
+  }
+  return r
+ }))
+}
+function type([s,marks],poem=false){
+ let h='',p=0;
+ for(const [i,j,t]of marks){h+=html(s.slice(p,i))+'<span class="mk-'+html(t)+'">'+html(s.slice(i,j))+'</span>';p=j}
+ h+=html(s.slice(p));return poem?h.replace(/＿+/g,'<span class="poem">＿＿＿＿＿＿</span>'):h
+}
+const figures=(imgs,choices=false)=>imgs.length?'<div class="figs'+(choices?' choices':'')+'">'+imgs.map((z,i)=>'<figure>'+(choices?'<b>'+'ABCD'[i]+'．</b>':'')+'<img loading="lazy" alt="'+(choices?'选项 '+'ABCD'[i]:'试题配图 '+(i+1))+'" src="data:image/webp;base64,'+z+'"></figure>').join('')+'</div>':'';
+const material=m=>'<div class="reading">'+type(m.body)+'</div>'+figures(m.imgs);
+const name=r=>r.base[0]+' 年 · '+r.base[1]+' · 原卷第 '+r.base[2]+' 题';
+function heading(r,rows){
+ if(!r.group)return r.pts+' 分'+(r.extra?' · 附加题':'');
+ const indexes=rows.flatMap((o,i)=>r.group[2].includes(o.id)?[i+1]:[]);
+ if(r.group[0]==='option')return (indexes.length===1?'已指定本题':indexes.join('、')+' 题选一')+' · '+r.group[1]+' 分';
+ return '原卷题组共 '+r.group[1]+' 分'+(indexes.length===r.group[2].length?'':'（本份只含部分题目）')
+}
+function score(rows){
+ const codes=new Set(rows.map(r=>r.id)),saw=new Set();let total=0,opts=false,joined=false,partial=false;
+ for(const r of rows){
+  if(!r.group){total+=r.pts;continue}
+  const [kind,value,ids]=r.group;
+  if(saw.has(ids[0]))continue;
+  saw.add(ids[0]);
+  if(kind==='option'){opts=opts||ids.filter(id=>codes.has(id)).length>1;total+=value}
+  else if(ids.every(id=>codes.has(id))){total+=value;joined=true}
+  else partial=true
+ }
+ return [partial?'含按组给分的单题，不估算总分':'按原卷计分 '+total+' 分',opts?'同组选做题只计一次，请按要求选作':'',joined?'题组分按整组计算':''].filter(Boolean).join('。')
+}
+function show(rows){
+ const one=rows.every(r=>r.id.slice(0,3)===rows[0].id.slice(0,3));
+ const title=one?rows[0].base[0]+' 年'+rows[0].base[1]+'练习':'语文真题练习';
+ $('title').textContent=title;document.title=title+' · 学生版';
+ const mats=new Map();
+ for(const [j,r] of rows.entries()){
+  if(!r.mat)continue;
+  if(!mats.has(r.mat.mid))mats.set(r.mat.mid,[]);
+  mats.get(r.mat.mid).push(j+1)
+ }
+ $('desc').textContent='共 '+rows.length+' 道题'+(mats.size?'，含 '+mats.size+' 份材料':'')+'。'+score(rows)+'。';
+ $('taskList').innerHTML=rows.map((r,j)=>{
+  const indexes=r.mat?mats.get(r.mat.mid):[];
+  const lead=indexes[0]===j+1?'<details class="readingBlock" open id="source_'+j+'"><summary>阅读材料 <span>练习第 '+indexes.join('、')+' 题</span></summary>'+material(r.mat)+'</details>':'';
+  const variants=r.fields.length>1;
+  const q=r.fields.map((f,k)=>'<div class="version" '+(k?'hidden':'')+'><div class="reading">'+type(f.q,r.poem)+'</div>'+(k?'':figures(r.imgs,r.choices))+'</div>').join('');
+  const selector=variants?'<label class="versions">默写版本 <select aria-label="练习第 '+(j+1)+' 题版本">'+r.fields.map((f,i)=>'<option value="'+i+'">'+html(f.title)+'</option>').join('')+'</select></label>':'';
+  return lead+'<article class="paper unit" id="task'+html(r.id)+'"><div class="head"><h2 tabindex="-1">第 '+(j+1)+' 题 <small>'+html(heading(r,rows))+'</small></h2><span class="padFlag noPrint"></span></div>'+
+  '<div class="split meta"><span>'+html(name(r))+'</span>'+(r.mat?'<button class="noPrint" data-read="'+j+'">看材料</button>':'')+'</div>'+selector+q+
+  '<div class="write"><div class="split noPrint"><label for="ans'+j+'">我的作答</label><span class="length">0 字</span></div><textarea id="ans'+j+'" rows="'+(r.write?10:3)+'" aria-label="练习第 '+(j+1)+' 题作答" autocomplete="off" placeholder="'+(r.write?'在这里起草文章，字数仅作参考。':'写下答案或判断依据。')+'" spellcheck="false"></textarea><div class="response"></div></div>'+
+  '<div class="actions noPrint"><button data-mark="'+j+'" aria-pressed="false">标记复查</button>'+(j+1<rows.length?'<button class="main" data-goto="'+(j+1)+'">下一题</button>':'<button class="main" data-result>导出作答</button>')+'</div></article>'
+ }).join('');
+ const units=[...document.querySelectorAll('.unit')];
+ const progress=(lines,filled,total)=>{
+  const marks=units.filter(u=>u.hasAttribute('data-marked')).length;
+  $('road').textContent=filled+' / '+total+' 已填'+(marks?' · '+marks+' 待查':'');
+  units.forEach((u,i)=>{
+   const el=$('go'+i),ok=u.dataset.filled==='done',tag=u.hasAttribute('data-marked');
+   const skip=lines[i].skip;
+   el.classList.toggle('filled',ok);el.classList.toggle('marked',tag);el.classList.toggle('skipped',skip);
+   el.setAttribute('aria-label','第 '+(i+1)+' 题，'+(ok?'已填写':skip?'同组已答':'未填写')+(tag?'，待复查':''));
+   el.textContent=(i+1)+(tag?' · 查':ok?' · 已填':skip?' · 选做':'');
+   const f=u.querySelector('textarea');u.querySelector('.length').textContent=[...f.value.replace(/\s/g,'')].length+' 字'
+  })
+ };
+ $('jumps').innerHTML=units.map((u,j)=>'<button id="go'+j+'" data-goto="'+j+'">'+(j+1)+'</button>').join('');
+ $('work').hidden=false;$('load').hidden=true;
+ const variantName=i=>units[i].querySelector('select')?.selectedOptions[0]?.textContent||'';
+ const groups=rows.map(r=>r.group?.[0]==='option'?r.group[2][0]:r.id);
+ paperNotebook({units,groups,header:$('workHeader'),scope:'work',fields:u=>[u.querySelector('textarea')],title,refresh:progress,onEnter:i=>$('go'+i).click(),
+ describe:(o,i)=>'第 '+(i+1)+' 题　'+name(rows[i])+'　'+variantName(i)+(o.u.hasAttribute('data-marked')?'　待复查':'')+'\n'+o.f[0].value.trim()});
+ const fold=on=>{$('jumps').hidden=!on;$('toggle').textContent=on?'收起':'展开';$('toggle').setAttribute('aria-expanded',String(on))};
+ if(window.innerWidth<=740&&rows.length>6)fold(false);
+ $('toggle').onclick=()=>fold($('jumps').hidden);
+ const lead=()=>document.querySelector('aside').getBoundingClientRect().height;
+ const pin=()=>document.documentElement.style.setProperty('--jump',window.innerWidth<=740?Math.min(lead()+14,260)+'px':'18px');
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(pin).observe(document.querySelector('aside'));pin();
+ document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-goto')){
+   if(window.innerWidth<=740)fold(false);
+   pin();const n=Number(b.dataset.goto),u=units[n],box=$('source_'+n);
+   if(box)box.open=true;
+   (box||u).scrollIntoView({block:'start'});(box?.querySelector('summary')||u.querySelector('h2')).focus({preventScroll:true})
+  }
+  if(b.id==='returnTop')window.scrollTo(0,0);
+  if(b.hasAttribute('data-read')){
+   const r=rows[+b.dataset.read];$('reading').innerHTML=material(r.mat);
+   $('readerTitle').textContent='第 '+(+b.dataset.read+1)+' 题材料';
+   if($('reader').showModal){$('reader').showModal();$('reader').scrollTop=0}
+   else {const m=$('source_'+(mats.get(r.mat.mid)[0]-1));m.open=true;m.scrollIntoView()}
+  }
+  if(b.hasAttribute('data-result')||b.id==='exportAgain'){
+   if($('padExport').disabled){$('padMsg').textContent='先写下一道题的答案，再导出作答。';window.scrollTo(0,0)}else $('padExport').click()
+  }
+ });
+ $('closeReader').onclick=()=>$('reader').close();
+ let folded=[];
+ window.addEventListener('beforeprint',()=>{folded=[...document.querySelectorAll('details:not([open])')];folded.forEach(d=>d.open=true)});
+ window.addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
+ $('print').onclick=()=>window.print()
+}
+let busy=false,done=false;
+function fail(t,m,again=false){
+ $('load').hidden=false;$('work').hidden=true;$('loadHead').textContent=t;$('loadMsg').textContent=m;
+ $('workForm').hidden=false;$('retry').hidden=!again
+}
+function parse(s){
+ try{s=decodeURIComponent(s)}catch{}
+ const clean=s.replace(/[\u200b-\u200d\ufeff]/g,'').trim();
+ const match=clean.match(/(?:^|#)(w1\.[0-9]{2}\.[A-Za-z0-9_\-]{24,768})(?![A-Za-z0-9_\-])/);
+ return match&&valid(match[1])?match[1]:''
+}
+async function begin(){
+ if(done||busy)return;
+ const tag=parse(location.hash);
+ if(!tag){fail('打开真题练习','请粘贴老师发来的完整练习链接，或重新扫描练习二维码。');return}
+ if(!window.crypto?.subtle){fail('请使用系统浏览器','请在聊天软件菜单中选择用浏览器打开这份练习。');return}
+ busy=true;
+ if(mirror){$('switch').href=mirror+'work.html#'+tag;$('switch').hidden=false}
+ $('loadHead').textContent='正在打开练习';$('workForm').hidden=$('retry').hidden=true;
+ try{const rows=await decode(tag);show(rows);done=true;$('workInput').value=''}
+ catch(e){
+  if(e.message==='offline')fail('材料未能加载','请检查网络连接，或换一条线路打开。',true);
+  else fail('练习链接不完整','请复制完整的真题练习链接。课文对读链接对应另一套练习。',true)
+ }finally{busy=false}
+}
+$('workForm').onsubmit=e=>{e.preventDefault();const h=parse($('workInput').value);if(!h){$('loadMsg').textContent='没有识别到练习。请连同链接后半段一起复制。';return}history.replaceState(null,'',location.pathname+'#'+h);begin()};
+$('retry').onclick=()=>location.reload();
+window.addEventListener('hashchange',()=>location.reload());
+begin()
+})();
+
+</script></body></html>
