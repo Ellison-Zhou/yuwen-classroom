@@ -1504,6 +1504,13 @@ header.mast{background:#123744;border-top:4px solid #c57d56;padding:24px 0 26px}
 #accessFAQ summary{font-size:15px;color:#116253;font-weight:600}
 #accessFAQ p{font-size:15px}
 #gateTip{color:#a2321b;font-size:14px}
+.libModal .libRow p.libWarning{color:#8b3a18;font-weight:550}
+.libModal #standaloneFile.libPrimary{background:#106054;color:white}
+.sheetAdd{padding:10px 0;display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;border-bottom:1px dashed #cedbd7}
+.sheetAdd small{flex:1 1 240px;color:#415f63;font-size:14px;line-height:1.65}
+.sheetAdd button{font-size:14px;min-height:44px;background:#f1f8f5;color:#145544}
+#loadCard .loadActions #reloadPage{background:#0e6457;color:#fff;border-color:#0e6457}
+#loadCard #otherSite{font-weight:600;text-decoration:underline;text-underline-offset:4px;padding:7px 0}
 .loadActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .loadActions>*{margin-top:16px}
 #loadCard #useKept{background:white;color:#115b4f}
@@ -1775,7 +1782,7 @@ header.mast{background:#123744;border-top:4px solid #c57d56;padding:24px 0 26px}
 }
 
 
-</style><meta name="application-name" content="语文备课检索库"><meta id="libraryRelease" name="lib-release" content="45434bb525f4"></head><body>
+</style><meta name="application-name" content="语文备课检索库"><meta id="libraryRelease" name="lib-release" content="4fe175813c47"></head><body>
 <a class="toMain screen" href="#out" id="skipLibrary" hidden>跳到正文</a>
 <header class="mast"><div class="wrap">
 <div class="brandBlock"><div class="tag">高中语文　 /　 2017 — 2026<span>　　2025 年修订版课标</span></div>
@@ -1808,6 +1815,10 @@ header.mast{background:#123744;border-top:4px solid #c57d56;padding:24px 0 26px}
 <section class="libRow"><h3>我的设备</h3><p id="rememberStatus" role="status"></p>
 <div class="libControls"><button type="button" class="libPrimary" id="rememberHere">记住教师入口</button><button type="button" id="offlineChoice">准备离线访问</button></div>
 <p id="cacheStatus" aria-live="polite"></p><div class="libControls"><a id="altSite" hidden rel="noreferrer" target="_blank">换线路打开</a><button id="logoutHere" type="button">退出本机入口</button></div></section>
+<details class="libRow" id="standaloneSection"><summary>导出单文件离线版</summary><p>适合拷到教室电脑。下载一次，离线查题、组卷、打印，含配图和写作讲义。不会带上本机的备课记录或教师访问码。</p>
+<p class="libWarning">文件无需访问码就能查看全部答案。请只保存在私人设备上，勿发给学生。</p>
+<div class="libControls"><button type="button" id="makeStandalone">生成教师离线版</button><a hidden id="standaloneFile" class="libPrimary" download="高中语文备课检索库·教师离线版.html">下载教师离线版</a></div>
+<p id="standaloneNote" role="status"></p></details>
 <section class="libRow"><h3>发给老师</h3><p>持有教师链接的人可查看整库的答案和讲评。个人备课夹和选题留在本机。课堂投屏请隐藏地址栏。</p>
 <div class="libControls"><button id="copyWebLink" type="button" aria-label="复制检索库分享链接"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg><span>复制教师首页</span></button><button type="button" id="shareThis">复制当前内容链接</button>
 <button type="button" id="showCode" aria-controls="codeBox" aria-expanded="false">查看访问码</button></div>
@@ -5480,6 +5491,7 @@ window.yuwenNav=(()=>{
    const b=e.target.closest('button,summary');if(!b||moving)return;
    const d=b.dataset;
    if(b.closest('dialog')&&!('visit'in d)&&d.cd!=='go'&&b.id!=='studentIndex'&&!('cd'in d))return;
+   if(b.id==='studentIndex'){$('accessBox').close();rdOpen(0)}
    if('waypoint'in d)section(d.waypoint);
    if('filtermini'in d){
     const on=$('layout').classList.toggle('showFilters');
@@ -7846,7 +7858,6 @@ function extract(s){
 let identity='',key,busy=false,ready=false,prepare=false,route='',remembered=false,savedByForm=false,pending=false;
 const resources=[["lesson-79dbe7c96684.bin", 589824], ["lesson-9dc23303d9ec.bin", 589824], ["lesson-cea076069cdd.bin", 589824], ["lesson-d4338f4361e4.bin", 589824], ["lesson-36ea116cc450.bin", 589824], ["lesson-1c17a76167c5.bin", 589824], ["lesson-f5530885d55d.bin", 589824], ["lesson-406531f883cc.bin", 589824], ["lesson-d2f1a00731f7.bin", 187421]];
 const handouts={"student": ["student-3df12319015b.bin", 745598], "teacher": ["teacher-19774601d8ed.bin", 939071]};
-const nap=t=>new Promise(f=>setTimeout(f,t));
 function problem(h,p,again,paste=true){
  title.textContent=h;note.textContent=p;progress.hidden=true;
  by('reloadPage').hidden=!again;entry.hidden=by('accessFAQ').hidden=!paste;
@@ -7876,7 +7887,8 @@ entry.onsubmit=e=>{
  branch(item.q||routeOnly(location.search),item.code)
 };
 input.oninput=()=>{by('gateTip').textContent='';input.removeAttribute('aria-invalid')};
-by('reloadPage').onclick=()=>location.reload();
+by('reloadPage').onclick=()=>resumeRead?boot():location.reload();
+window.addEventListener('online',()=>{if(resumeRead&&!ready&&!busy)boot()});
 by('useKept').onclick=()=>{if(memory.get())branch(routeOnly(location.search),memory.get())};
 let beforePrint=null;
 window.addEventListener('beforeprint',()=>{
@@ -7902,52 +7914,133 @@ function readScript(which){
  const el=document.createElement('script');el.textContent=src.textContent;
  document.head.appendChild(el);el.remove();src.remove()
 }
-async function download(path,size,notify){
- for(let k=0;k<3;k++){
-  const ctl=new AbortController();let timer;
-  const keepAlive=()=>{clearTimeout(timer);timer=setTimeout(()=>ctl.abort(),13000)};
+/* Stays in this tab. Keep only verified, encrypted files and short-lived partial buffers. */
+function transferSet(){
+ const stored=new Map(),pending=new Map();
+ function item(path,size,stamp){
+  if(!stored.has(path))stored.set(path,{size,stamp,buf:new Uint8Array(size),at:0,done:false,tries:0});
+  const part=stored.get(path);
+  if(part.size!==size||part.stamp!==stamp)throw Error('incompatible');
+  return part
+ }
+ async function read(path,part,update){
+  if(part.done)return part.buf;
+  const ac=new AbortController();let timer;
+  const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ac.abort(),12500)};
+  const reset=()=>{part.at=0;update?.()};
   try{
-   keepAlive();
-   const resp=await fetch(path,{credentials:'omit',signal:ctl.signal,referrerPolicy:'no-referrer',cache:k?'reload':'default'});
-   if(!resp.ok)throw Error('network');
-   let buf;
-   if(notify&&resp.body?.getReader){
-    const rd=resp.body.getReader();let offset=0;buf=new Uint8Array(size);
-    for(;;){
-     const {value,done}=await rd.read();if(done)break;
-     keepAlive();buf.set(value,offset);offset+=value.length;notify(offset)
+   alive();
+   const want=part.at;
+   const init={credentials:'omit',signal:ac.signal,referrerPolicy:'no-referrer',cache:part.tries++?'reload':'default'};
+   if(want)init.headers={Range:'bytes='+want+'-'};
+   const resp=await fetch(path,init);
+   if(!resp.ok){
+    if(resp.status===416)reset();
+    if([401,403].includes(resp.status))throw Error('access');
+    throw Error('network')
+   }
+   if(resp.status===206){
+    if(!want||resp.headers.get('Content-Range')!=='bytes '+want+'-'+(part.size-1)+'/'+part.size){
+     reset();throw Error('range')
     }
-    if(offset!==size)throw Error('network')
-   }else buf=new Uint8Array(await resp.arrayBuffer());
-   if(size!==buf.length)throw Error('network');if(notify)notify(size);return buf
-  }catch{
-   if(k===2||navigator.onLine===false)throw Error('network');
-   if(notify)note.textContent='连接中断，正在重试未下载的部分。';
-   await nap(450*(k+1))
+   }else if(want)reset();
+   const add=value=>{
+    if(value.length>part.size-part.at){reset();ac.abort();throw Error('oversize')}
+    part.buf.set(value,part.at);part.at+=value.byteLength;update?.();alive()
+   };
+   if(resp.body?.getReader){
+    const rd=resp.body.getReader();
+    try{while(true){const chunk=await rd.read();if(chunk.done)break;add(chunk.value)}}finally{rd.releaseLock()}
+   }else add(new Uint8Array(await resp.arrayBuffer()));
+   if(part.at!==part.size)throw Error('short');
+   clearTimeout(timer);
+   const tag=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',part.buf)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(!tag.startsWith(part.stamp)){reset();throw Error('integrity')}
+   part.done=true;update?.();return part.buf
+  }catch(e){
+   if(!part.done&&part.at===part.size)reset();
+   throw e
   }finally{clearTimeout(timer)}
  }
+ function fetchPart(path,size,tag,update){
+  if(!pending.has(path)){
+   const obj=item(path,size,tag);
+   pending.set(path,read(path,obj,update).finally(()=>pending.delete(path)))
+  }
+  return pending.get(path)
+ }
+ const progress=list=>list.reduce((status,[path,size])=>{
+  const p=stored.get(path);
+  status.bytes+=p?.at||0;status.total+=size;status.n+=p?.done?1:0;return status
+ },{n:0,bytes:0,total:0});
+ const get=path=>stored.get(path)?.done?stored.get(path).buf:null;
+ return {fetchPart,progress,get}
+}
+async function fillParts(parts,files,update){
+ const status=()=>parts.progress(files);
+ for(let round=0;round<4;round++){
+  const queue=files.filter(([k])=>!parts.get(k));
+  if(!queue.length)return;
+  if(round){
+   update(status(),true);
+   if(navigator.onLine===false)throw Error('network');
+   await new Promise(r=>setTimeout(r,[0,320,850,1650][round]))
+  }
+  let denied=false;
+  const runner=async()=>{
+   while(queue.length&&!denied){
+    const args=queue.shift();
+    try{await parts.fetchPart(...args,()=>update(status(),round!==0))}
+    catch(e){if(e.message==='access')denied=true;if(navigator.onLine===false)return}
+   }
+  };
+  await Promise.all(Array.from({length:Math.min(queue.length,round<2?3:2)},runner));
+  if(denied)throw Error('access');
+  if(status().n===files.length)return
+ }
+ throw Error('network')
+}
+
+
+const transfers=transferSet();
+const entryFile=['ex1/entries.bin',31528,'92e452178363dc715588872ff901ea2972b1ea301a8190491bf56baf75143385'];
+const addStamp=([path,size])=>[path,size,path==='ex1/entries.bin'?entryFile[2]:path.match(/-([a-f0-9]{12})\.bin$/)[1]];
+const required=resources.map(addStamp);
+const missingStatus=()=>{
+ const st=transfers.progress(required);
+ return st.bytes?'本页已保留 '+Math.floor(100*st.bytes/st.total)+'% 的资料。请保持本页打开，联网后继续。':'请检查网络后继续，也可以换一条线路。'
+};
+let resumeRead=false;
+async function download(path,size){
+ try{await fillParts(transfers,[addStamp([path,size])],()=>{})}
+ catch(e){throw Error(e.message==='access'?'access':'network')}
+ return transfers.get(path)
 }
 const unlock=buf=>crypto.subtle.decrypt({name:'AES-GCM',iv:buf.subarray(0,12)},key,buf.subarray(12));
 async function library(){
- const total=resources.reduce((n,x)=>n+x[1],0),buf=new Uint8Array(total),sizes=resources.map(()=>0);
- let offset=0,next=0;
- const worker=async()=>{
-  while(next<resources.length){
-   const j=next++,[file,size]=resources[j],from=offset;offset+=size;
-   buf.set(await download(file,size,k=>{
-    sizes[j]=k;const pct=Math.round(92*sizes.reduce((a,b)=>a+b)/total);
-    if(pct>progress.value){progress.value=pct;title.textContent='正在加载检索库　'+pct+'%'}
-   }),from)
+ let shown=-1;
+ const status=(st,retrying=false)=>{
+  const pct=Math.floor(100*st.bytes/st.total);
+  if(shown!==pct){
+   shown=pct;progress.value=pct;
+   title.textContent=pct===100?'正在核对资料':'正在下载资料　'+pct+'%'
   }
+  if(retrying)note.textContent='已保留下载进度，正在重试未完成的部分。'
  };
- await Promise.all([worker(),worker(),worker()]);
+ status(transfers.progress(required));
+ await fillParts(transfers,required,status);
+ if(resources.length===1)return unlock(transfers.get(resources[0][0]));
+ const buf=new Uint8Array(transfers.progress(required).total);let offset=0;
+ for(const [path,len]of resources){buf.set(transfers.get(path),offset);offset+=len}
  return unlock(buf)
 }
+
+
 async function unzip(bytes){
  if(typeof DecompressionStream==='function'){
   try{return await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch{}
  }
- readScript('inflate.js');
+ if(!window.pako)readScript('inflate.js');
  return new TextDecoder().decode(window.pako.ungzip(new Uint8Array(bytes)))
 }
 function copyFallback(addr){
@@ -8025,7 +8118,6 @@ function wire(){
   if(!memory.change(null)&&memory.get()){memoryStatus('无法取消记住，请在浏览器中清除本站数据。');return}
   window.yuwenNav.remember(false);history.replaceState(null,'',here);location.reload()
  };
- by('studentIndex').onclick=()=>{by('accessBox').close();rdOpen(0)};
  by('sendLesson').onclick=()=>{const n=window.yuwenNav.lesson();by('accessBox').close();if(n)showStudentQR(String(n),by('identityPanel'))};
  let returnFocus;
  by('hideLink').onclick=()=>{by('linkManual').hidden=true;by('linkText').value='';(returnFocus?.isConnected?returnFocus:by('identityPanel')).focus()};
@@ -8073,15 +8165,17 @@ async function boot(){
  if(!window.crypto?.subtle||typeof HTMLDialogElement==='undefined'){
   problem('请使用系统浏览器','请把完整链接复制到新版 Safari、Chrome 或 Edge 浏览器打开。',false,false);return
  }
- busy=true;entry.hidden=by('accessFAQ').hidden=by('reloadPage').hidden=by('useKept').hidden=by('otherSite').hidden=true;
+ resumeRead=false;busy=true;by('reloadPage').textContent='重新加载';entry.hidden=by('accessFAQ').hidden=by('reloadPage').hidden=by('useKept').hidden=by('otherSite').hidden=true;
  progress.value=1;progress.hidden=false;title.textContent='正在打开备课检索库';note.textContent='正在加载真题与配图。';
- if(alternate)by('otherSite').href=alternate+route+'#'+identity;
- const slow=setTimeout(()=>{if(busy&&alternate){by('otherSite').hidden=false;note.textContent='加载较慢时，可以换一条线路。备课夹和选题分别保存在两个站点。'}},4200);
+ if(alternate){
+  by('otherSite').href=alternate+route+'#'+identity;by('otherSite').textContent='换到'+(alternate===homeB?'备用站':'主站')+'打开'
+ }
+ const slow=setTimeout(()=>{if(busy&&alternate){by('otherSite').hidden=false;if(!note.textContent.includes('正在重试'))note.textContent='网络较慢，可等本页加载，或换线路打开。两站的选题和备课夹分别保存。'}},4200);
  try{
   key=await crypto.subtle.importKey('raw',Uint8Array.from(identity.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
   const plain=await library();
-  progress.value=94;title.textContent='正在整理目录';note.textContent='正在准备课文、试卷和专题。';
-  window.__library=JSON.parse(await unzip(plain));progress.value=99;
+  progress.removeAttribute('value');title.textContent='正在整理目录';note.textContent='正在准备课文、试卷和专题。';
+  window.__library=JSON.parse(await unzip(plain));progress.value=100;
   readScript('catalog');
   if(!by('out')?.firstElementChild||!window.yuwenNav)throw Error('init');
   delete window.__library;
@@ -8094,12 +8188,56 @@ async function boot(){
   if(e.name==='OperationError'){
    problem('请核对教师链接','访问码与本题库不匹配。请复制完整的教师链接，学生练习应使用单独的学生入口。',false)
   }else if(e.message==='network'){
-   problem('连接暂时中断','请检查网络后重试。也可以换线路，使用同一条教师链接。',true,false)
+   resumeRead=true;by('reloadPage').textContent='继续加载';
+   problem('连接暂时中断',missingStatus(),true,false);
+   progress.hidden=false;progress.value=Math.floor(100*transfers.progress(required).bytes/transfers.progress(required).total)
+  }else if(e.message==='access'){
+   problem('当前线路未能读取资料','请通过另一条线路打开。两个站点保留相同的题库内容。',true,false)
   }else{
    problem('目录暂时未能打开','请重新加载，或在浏览器中打开完整链接。',true,false)
   }
  }finally{clearTimeout(slow);busy=false}
 }
+const templateAsset=["desk-70561d652f47.bin", 175703];
+const exportPage=by('makeStandalone'),exportLink=by('standaloneFile'),exportNote=by('standaloneNote');
+function encodeText(data){
+ const bytes=new Uint8Array(data);
+ let pieces=[];
+ for(let j=0;j<bytes.byteLength;j+=24576)pieces.push(btoa(String.fromCharCode(...bytes.subarray(j,j+24576))));
+ return pieces.join('')
+}
+let localJob=0;
+by('accessBox').addEventListener('close',()=>{
+ localJob++;if(!exportLink.hidden){const url=exportLink.href;setTimeout(()=>URL.revokeObjectURL(url),60000)}
+ exportLink.hidden=true;exportLink.removeAttribute('href');
+ exportPage.disabled=false;exportPage.hidden=false;exportNote.textContent='';by('standaloneSection').open=false
+});
+exportPage.onclick=async()=>{
+ if(exportPage.disabled)return;
+ const mine=++localJob;
+ exportPage.disabled=true;
+ try{
+  exportNote.textContent='正在整理试题和讲义…';
+  const kit=await download(...templateAsset);
+  const tpl=await unzip(kit);
+  const tokens=tpl.split('@@CLASSROOM_ARCHIVE@@');
+  if(tokens.length!==2||tpl.includes(identity))throw Error('invalid');
+  const output={volume:encodeText(await library())};
+  for(const [name,item] of [['entries',entryFile],['teacher',handouts.teacher],['student',handouts.student]]){
+   if(mine!==localJob)return;
+   output[name]=encodeText(await unlock(await download(item[0],item[1])))
+  }
+  if(mine!==localJob)return;
+  const file=new Blob([tokens[0],JSON.stringify(output),tokens[1]],{type:'text/html;charset=utf-8'});
+  exportLink.href=URL.createObjectURL(file);exportLink.hidden=false;exportPage.hidden=true;
+  exportNote.textContent='文件已生成，约 '+(file.size/1000000).toFixed(1)+' MB。下载后双击，用浏览器打开。';
+  exportLink.focus()
+ }catch{
+  if(mine===localJob)exportNote.textContent='暂时无法生成，请联网后再试。如在微信中，请改用系统浏览器。'
+ }finally{if(mine===localJob)exportPage.disabled=false}
+};
+
+
 /* Encrypted resources and the public shell only. Never put links, keys or user notes into a cache. */
 const version=by('libraryRelease').content;
 const cacheName='yuwen-teacher-shell-v1-'+version;
@@ -8116,7 +8254,7 @@ async function offlineStatus(info=''){
   const done=copy&&reg?.active&&reg.scope===here;
   cacheButton.textContent=done?'移除离线副本':existing.length?'更新离线副本':'准备离线访问';
   cacheButton.dataset.done=done?'1':'0';
-  cacheMsg.textContent=info||(done?'已备好本版教师题库。无网络时请用原链接在同一浏览器打开。可生成练习链接。学生打开练习和查看外部资料需要联网。':'约 7 MB，含教师题库与写作讲义。只储存加密资料和网页，仍需完整链接或已记住的入口。')
+  cacheMsg.textContent=info||(done?'已备好本版教师题库。无网络时请用原链接在同一浏览器打开。可生成练习链接。学生打开练习和查看外部资料需要联网。':'约 8 MB，包含教师题库与讲义。离线时仍需完整链接或已记住的入口。')
  }catch{cacheButton.hidden=true;cacheMsg.textContent='浏览器未开放离线存储，请保留完整链接。'}
 }
 function launchWorker(){
@@ -8126,6 +8264,26 @@ function launchWorker(){
    clearTimeout(timer);if(reg.active&&reg.scope===here)ok();else fail(Error('scope'))
   },err=>{clearTimeout(timer);fail(err)})
  })
+}
+async function cacheAsset(file,len){
+ if(len){
+  const data=await download(file,len);
+  return new Response(data,{headers:{'Content-Type':'application/octet-stream','Content-Length':String(len)}})
+ }
+ for(let attempt=0;attempt<3;attempt++){
+  const ac=new AbortController(),tid=setTimeout(()=>ac.abort(),20000);
+  try{
+   const resp=await fetch(file,{cache:attempt?'reload':'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:ac.signal});
+   if(resp.status===401||resp.status===403)throw Error('access');
+   if(!resp.ok)throw Error('network');
+   const text=await resp.clone().text();
+   if(file==='index.html'&&!text.includes('content="'+version+'"'))throw Error('version');
+   if(file==='book.svg'&&!text.includes('<svg'))throw Error('invalid');
+   return resp
+  }catch(e){
+   if(e.message==='access'||e.message==='version'||attempt===2||navigator.onLine===false)throw e
+  }finally{clearTimeout(tid)}
+ }
 }
 cacheButton.onclick=async()=>{
  if(cacheButton.disabled)return;
@@ -8141,15 +8299,10 @@ cacheButton.onclick=async()=>{
   cacheMsg.textContent='正在准备离线访问…';
   await launchWorker();
   const set=await caches.open(cacheName);
-  const list=[['index.html',0],...resources,...Object.values(handouts),['ex1/entries.bin',31528],['book.svg',0]];
+  const list=[['index.html',0],...resources,...Object.values(handouts),['ex1/entries.bin',31528],templateAsset,['book.svg',0]];
   let i=0;
   for(const [file,len] of list){
-   const resp=await fetch(file,{cache:'reload',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout?.(35000)});
-   if(!resp.ok)throw Error('network');
-   const bytes=await resp.clone().arrayBuffer();
-   if(len&&len!==bytes.byteLength)throw Error('size');
-   if(file==='index.html'&&!new TextDecoder().decode(bytes).includes('content="'+version+'"'))throw Error('version');
-   await set.put(here+file,resp);
+   await set.put(here+file,await cacheAsset(file,len));
    cacheMsg.textContent='正在准备离线访问　'+(++i)+' / '+list.length
   }
   await set.put(here+'offline-ready',new Response('ready'));
@@ -8163,10 +8316,41 @@ cacheButton.onclick=async()=>{
 
 const sheetLimit=32,ends=[44, 114, 237, 281, 406, 495, 618, 755, 878, 901, 1001, 1069, 1140, 1163, 1213, 1352, 1444, 1492, 1586, 1610, 1678, 1750],send=by('sendBox'),body=by('sendContents');
 let bank,selection=[],side=0,generation=0,originalRows=[];
-function extendGroup(items){
- const ids=new Set(selection.map(r=>r.id)),mids=new Set(items.map(r=>r.mid).filter(Boolean));
- const paired=new Set(items.flatMap(r=>stSets.get(r.id)?.ids||[]));
- return db.rows.filter(r=>!ids.has(r.id)&&(mids.has(r.mid)||paired.has(r.id)))
+function extensions(items){
+ const chosen=new Set(selection.map(r=>r.id)),mids=new Set(items.map(r=>r.mid).filter(Boolean)),groups={joint:new Set(),option:new Set()};
+ for(const r of items){
+  const group=stSets.get(r.id);
+  if(group)for(const id of group.ids)groups[group.type].add(id)
+ }
+ const remaining=db.rows.filter(r=>!chosen.has(r.id));
+ const kinds=[
+  ['same','同一材料',remaining.filter(r=>r.mid&&mids.has(r.mid))],
+  ['option','同组选做题',remaining.filter(r=>groups.option.has(r.id))],
+  ['joint','合计给分的题组',remaining.filter(r=>groups.joint.has(r.id))]
+ ];
+ const added=new Set();
+ return kinds.filter(([,title,rs])=>{
+  const ids=rs.map(r=>r.id).join(',');
+  if(!ids||added.has(ids))return false;
+  added.add(ids);return true
+ })
+}
+function previewNames(list){
+ const byText=new Map();
+ for(const row of list){
+  const name=row.base[0]+' 年'+row.base[1]+' · '+kLabel(row);
+  if(!byText.has(name))byText.set(name,[]);
+  byText.get(name).push(row.base[2])
+ }
+ return [...byText].map(([name,ns])=>name+'第 '+ns.join('、')+' 题').join('，')
+}
+function suggestions(choices){
+ return choices.map(([key,title,rs])=>'<div class="sheetAdd"><button type="button" data-complete="'+key+'">补齐'+title+'（另 '+rs.length+' 题）</button><small>将加入 '+esc(previewNames(rs))+(key==='joint'?'。原卷按组给分，可能跨材料或跨题型。':'。')+'</small></div>').join('')
+}
+function sortByExam(rows){
+ const order=new Map();
+ for(const r of rows)if(!order.has(r.c))order.set(r.c,order.size);
+ return rows.slice().sort((a,b)=>order.get(a.c)-order.get(b.c)||a.i-b.i)
 }
 function workScore(rows){
  const seen=new Set(),ids=new Set(rows.map(r=>r.id));let total=0,optional=false,partial=false;
@@ -8241,17 +8425,21 @@ function moveSheet(){
  if(!items){
   body.innerHTML='<div class="libRow"><h3>先选几道真题</h3><p>在试卷、题型或课文下方点“加入选题”，再回到这里生成练习。也可直接发送一整套试卷。</p><div class="libControls"><button class="libPrimary" data-visit="7">去试卷目录</button><button data-visit="8">去题型目录</button></div></div>';return
  }
- const rest=extendGroup(items);
+ const choices=extensions(items),ordered=sortByExam(selection),canSort=ordered.some((r,i)=>r!==selection[i]);
  const changed=selection.length!==originalRows.length||selection.some((r,i)=>r!==originalRows[i]);
  body.innerHTML='<div class="libRow"><h3>'+workScore(items)+'</h3><p>学生只会看到本份题面和阅读材料。作答保留在学生设备上，可导出文本交给老师。</p>'+
  (arr.length>1?'<div class="libControls"><label for="partNumber">共 '+arr.length+' 份，按份发送</label><select id="partNumber">'+arr.map((x,j)=>'<option value="'+j+'" '+(side===j?'selected':'')+'>第 '+(j+1)+' 份 · '+x.length+' 题</option>').join('')+'</select></div><small>每份至多 32 题。同材料、选做和合计给分的题目放在一起。请逐份核对后发送。</small>':'')+'</div>'+
  '<div class="libRow"><div id="sendStatus" role="status" aria-live="polite">正在准备学生练习…</div><div id="shareBar"></div></div>'+
- '<details class="libRow" '+(items.length<=4||changed?'open':'')+'><summary>核对与调整本份题目（'+items.length+'）</summary><p>调整仅对本次发送生效。请在核对后再复制链接，已发送的链接不会改变。</p><div class="libControls">'+(rest.length?'<button data-complete>补齐同材料与同组题（另 '+rest.length+' 题）</button>':'')+(changed?'<button data-restore-sheet>恢复原选题</button>':'')+'</div><ol class="sendList">'+
+ '<details class="libRow" '+(items.length<=4||changed?'open':'')+'><summary>核对与调整本份题目（'+items.length+'）</summary><p>调整仅对本次发送生效。请在核对后再复制链接，已发送的链接不会改变。</p>'+suggestions(choices)+'<div class="libControls">'+(canSort?'<button data-sort-paper type="button">按原卷题号排序</button>':'')+(changed?'<button data-restore-sheet>恢复原选题</button>':'')+'</div><ol class="sendList">'+
  items.map((r,i)=>'<li><div><b>'+esc(label(r))+'</b><small>'+esc(kLabel(r)+' · '+stItem(r))+'</small><small>'+esc(kTopic(r))+'</small></div><div class="sheetOrder">'+(i?'<button data-swap="'+r.i+'" aria-label="上移练习第 '+(i+1)+' 题">上移</button>':'')+'<button type="button" data-exclude="'+r.i+'" aria-label="移除练习第 '+(i+1)+' 题">移除</button></div></li>').join('')+'</ol></details>'+
  '<details class="libRow" id="classFiles"><summary>留存同序的练习和讲评</summary><p>两份均为可离线打开和打印的网页。本份的题号与学生链接一致，教师讲评另附参考答案与解析。</p><div class="libControls"><button id="keepStudent">下载学生练习</button><button id="keepTeacherCopy">下载教师讲评（含答案）</button></div><p id="documentFeedback" role="status"></p></details>';
  by('keepStudent').onclick=()=>keepSheet(items,false,arr.length>1?side+1:0);
  by('keepTeacherCopy').onclick=()=>keepSheet(items,true,arr.length>1?side+1:0);
- if(rest.length)body.querySelector('[data-complete]').onclick=()=>{selection.push(...rest);moveSheet()};
+ for(const [k,,rs] of choices)body.querySelector('[data-complete="'+k+'"]').onclick=()=>{
+  const one=selection.length===1;
+  selection.push(...rs);if(one)selection=sortByExam(selection);moveSheet()
+ };
+ if(canSort)body.querySelector('[data-sort-paper]').onclick=()=>{selection=ordered;moveSheet()};
  if(by('partNumber'))by('partNumber').onchange=()=>{side=Number(by('partNumber').value);moveSheet()};
  renderShare(items,++generation)
 }
@@ -8292,7 +8480,7 @@ async function renderShare(items,count){
   }
  }catch{
   if(count===generation)host.innerHTML='<p>加载练习失败，请联网后重试。</p><button data-repeat>重试</button>';
-  message.textContent=''
+  if(count===generation)message.textContent=''
  }
 }
 function installSheets(){
@@ -8344,7 +8532,7 @@ function localDocument(rows,teacher,part){
   const g=stSets.get(r.id);if(!g)return stItem(r);
   const indexes=options.get(g.key);
   return g.type==='option'?(indexes.length>1?'练习第 '+indexes.join('、')+' 题选答一题':'本份指定此题')+' · '+g.value+' 分':
-   '原卷题组共 '+g.value+' 分'+(g.ids.length>indexes.length?'，本份只含部分题目':'')
+   g.ids.length>indexes.length?'原卷第 '+g.ids.map(x=>x.split('-')[1]).join('、')+' 题共 '+g.value+' 分，本份只含部分题目，单题分值未拆分':'练习第 '+indexes.join('、')+' 题合计 '+g.value+' 分'
  }
  const tasks=rows.map((r,n)=>{
   const positions=sources.get(r.mid);

@@ -1,6 +1,6 @@
 'use strict';
 const root=self.registration.scope,prefix='yuwen-teacher-shell-v1-';
-const offlinePaths=/^(?:book\.svg|ex1\/entries\.bin|(?:lesson|library|teacher|student)-[0-9a-f]{12}\.bin)$/;
+const offlinePaths=/^(?:book\.svg|ex1\/entries\.bin|(?:lesson|library|teacher|student|desk)-[0-9a-f]{12}\.bin)$/;
 self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 async function lookup(path){

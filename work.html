@@ -333,23 +333,107 @@ const step=async(raw,k)=>{
 };
 const from64=s=>Uint8Array.from(atob(s.replaceAll('-','+').replaceAll('_','/')),c=>c.charCodeAt(0));
 const valid=s=>/^w1\.[0-9]{2}\.[A-Za-z0-9_-]{24,768}$/.test(s)&&s.length===6+24*Number(s.slice(3,5));
-async function readBlock(j){
- for(let i=0;i<2;i++){
-  const ac=new AbortController(),t=setTimeout(()=>ac.abort(),17000);
-  try{
-   const resp=await fetch('ex1/'+j+'.bin',{signal:ac.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:i?'reload':'default'});
-   if(!resp.ok)throw Error('load');
-   const a=await resp.arrayBuffer(),v=new DataView(a),n=v.getUint32(0);
-   if(!n||n>1024)throw Error('block');
-   let off=4;const parts=[];
-   for(let l=0;l<n;l++){
-    const size=v.getUint32(off);off+=4;
-    parts.push(new Uint8Array(a,off,size));off+=size
-   }
-   if(off!==a.byteLength)throw Error('block');
-   return parts
-  }catch{if(i===1)throw Error('offline')}finally{clearTimeout(t)}
+/* Stays in this tab. Keep only verified, encrypted files and short-lived partial buffers. */
+function transferSet(){
+ const stored=new Map(),pending=new Map();
+ function item(path,size,stamp){
+  if(!stored.has(path))stored.set(path,{size,stamp,buf:new Uint8Array(size),at:0,done:false,tries:0});
+  const part=stored.get(path);
+  if(part.size!==size||part.stamp!==stamp)throw Error('incompatible');
+  return part
  }
+ async function read(path,part,update){
+  if(part.done)return part.buf;
+  const ac=new AbortController();let timer;
+  const alive=()=>{clearTimeout(timer);timer=setTimeout(()=>ac.abort(),12500)};
+  const reset=()=>{part.at=0;update?.()};
+  try{
+   alive();
+   const want=part.at;
+   const init={credentials:'omit',signal:ac.signal,referrerPolicy:'no-referrer',cache:part.tries++?'reload':'default'};
+   if(want)init.headers={Range:'bytes='+want+'-'};
+   const resp=await fetch(path,init);
+   if(!resp.ok){
+    if(resp.status===416)reset();
+    if([401,403].includes(resp.status))throw Error('access');
+    throw Error('network')
+   }
+   if(resp.status===206){
+    if(!want||resp.headers.get('Content-Range')!=='bytes '+want+'-'+(part.size-1)+'/'+part.size){
+     reset();throw Error('range')
+    }
+   }else if(want)reset();
+   const add=value=>{
+    if(value.length>part.size-part.at){reset();ac.abort();throw Error('oversize')}
+    part.buf.set(value,part.at);part.at+=value.byteLength;update?.();alive()
+   };
+   if(resp.body?.getReader){
+    const rd=resp.body.getReader();
+    try{while(true){const chunk=await rd.read();if(chunk.done)break;add(chunk.value)}}finally{rd.releaseLock()}
+   }else add(new Uint8Array(await resp.arrayBuffer()));
+   if(part.at!==part.size)throw Error('short');
+   clearTimeout(timer);
+   const tag=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',part.buf)),x=>x.toString(16).padStart(2,'0')).join('');
+   if(!tag.startsWith(part.stamp)){reset();throw Error('integrity')}
+   part.done=true;update?.();return part.buf
+  }catch(e){
+   if(!part.done&&part.at===part.size)reset();
+   throw e
+  }finally{clearTimeout(timer)}
+ }
+ function fetchPart(path,size,tag,update){
+  if(!pending.has(path)){
+   const obj=item(path,size,tag);
+   pending.set(path,read(path,obj,update).finally(()=>pending.delete(path)))
+  }
+  return pending.get(path)
+ }
+ const progress=list=>list.reduce((status,[path,size])=>{
+  const p=stored.get(path);
+  status.bytes+=p?.at||0;status.total+=size;status.n+=p?.done?1:0;return status
+ },{n:0,bytes:0,total:0});
+ const get=path=>stored.get(path)?.done?stored.get(path).buf:null;
+ return {fetchPart,progress,get}
+}
+async function fillParts(parts,files,update){
+ const status=()=>parts.progress(files);
+ for(let round=0;round<4;round++){
+  const queue=files.filter(([k])=>!parts.get(k));
+  if(!queue.length)return;
+  if(round){
+   update(status(),true);
+   if(navigator.onLine===false)throw Error('network');
+   await new Promise(r=>setTimeout(r,[0,320,850,1650][round]))
+  }
+  let denied=false;
+  const runner=async()=>{
+   while(queue.length&&!denied){
+    const args=queue.shift();
+    try{await parts.fetchPart(...args,()=>update(status(),round!==0))}
+    catch(e){if(e.message==='access')denied=true;if(navigator.onLine===false)return}
+   }
+  };
+  await Promise.all(Array.from({length:Math.min(queue.length,round<2?3:2)},runner));
+  if(denied)throw Error('access');
+  if(status().n===files.length)return
+ }
+ throw Error('network')
+}
+
+
+const workFiles=[["ex1/0.bin", 132386, "8fed8613de71c04f203eef74be8eadcb05070c6ce06bd7a1bac3c2c0496aa2df"], ["ex1/1.bin", 129241, "362c72809e67b94e6cb880e59e31c94d7d09396ba9b871e2cf7f2558e84ee5eb"], ["ex1/2.bin", 123927, "6bf2448f6786dfcf522f84c72e5afad72dc2c03fc916b782aa939541c4d464eb"], ["ex1/3.bin", 147162, "b24cdf13ccf63885fe4e2edf8259e1b261d321829f8c07bdf1f0d2ab3ef6fa73"], ["ex1/4.bin", 136724, "bd59ce32670f80f32497504c09a1788532fefe76f8d938abf445ca285f6c898b"], ["ex1/5.bin", 134726, "05afee5b160ede14a74402487429a48845fb2c6225b9ffe61ae34d64f1f880a4"], ["ex1/6.bin", 129564, "a36e34d0f4c6195b6d33ec2c60c844c199fa23afc990f2f28fc1f42c386ed34e"], ["ex1/7.bin", 155751, "ebe7d0b1694d5d51233e83e971c38ba5a77475e5a833803a4b7d393fc50573f5"], ["ex1/8.bin", 183481, "bf21b04f69cf6849eeb78f7f1717299ea877b5f2919ac4354bcbfa618f0c2595"], ["ex1/9.bin", 152872, "6ba0923f64c08f37babbf0431ce54b79f36b74fbc15c488eb1a5bdca6890fcb7"], ["ex1/10.bin", 124566, "8497b4809bde32a187c6d28e85ed90c3b5db42296e0fe03547663e8be69c42c5"], ["ex1/11.bin", 164483, "ae81e40000de530c8d7af954172a876bd4fb1416020fa08d882f7cd028c37e14"], ["ex1/12.bin", 121544, "282ef35c46afcd45ca8bfbc45878f31e32a71f149965d47c536cde1220e6587a"], ["ex1/13.bin", 249511, "52a0e9d66d039929e07c494fc989e64550c694e1448626c31876eb3c1de7f376"], ["ex1/14.bin", 128334, "433793012820ae70ab8bd56f117c099ac48dee1521e44e26d9c788c81e255e93"], ["ex1/15.bin", 160697, "0cef7e3d50a549e6a0f10503a1106a31a838501afe4cacbaeaf6b77514a6b606"], ["ex1/16.bin", 137608, "08c713394fc88dd00c1e2550e5ae64544984efa8eae6ed8707e910b9a8909314"], ["ex1/17.bin", 121420, "0ad381dceafa6f5a625591bb77c461cd6031dffbdd968cdf482354cc0859de7b"], ["ex1/18.bin", 134416, "3ca88081d51b6a2321ca752d16ecb7d8392db493da75b6e5f1cf0c6459ba11bd"], ["ex1/19.bin", 120866, "3f12f8b22ba1cfe0ea3e3ade259b75e7b6b4c98895f2a23b3949a1215270a0ed"], ["ex1/20.bin", 125788, "ab4a2464249ad51e87b6f47e7eaca21d7d32aff3c9f6b6e24972e2ab83382875"], ["ex1/21.bin", 104779, "bb8e1875ed7635dd1563da0fb184de2be98b6892576528dc339b381a7b499e1f"]],transfer=transferSet();
+function readBlock(j){
+ const b=transfer.get(workFiles[j][0]);
+ if(!b)throw Error('network');
+ const a=b.buffer,v=new DataView(a),n=v.getUint32(0);
+ if(!n||n>1024)throw Error('block');
+ let off=4;const parts=[];
+ for(let l=0;l<n;l++){
+  const size=v.getUint32(off);off+=4;
+  parts.push(new Uint8Array(a,off,size));off+=size
+ }
+ if(off!==a.byteLength)throw Error('block');
+ return parts
 }
 async function decode(code){
  const data=from64(code.slice(6));
@@ -361,15 +445,12 @@ async function decode(code){
  }
  if(!items.length||items.length>maxTasks)throw Error('bad');
  const pending=[...new Set(items.map(e=>e.j))];
- let finished=0;const total=pending.length;
- const worker=async()=>{
-  while(pending.length){
-   const j=pending.shift();
-   blocks.set(j,await readBlock(j));
-   $('loadMsg').textContent='材料加载中　'+(++finished)+' / '+total
-  }
- };
- await Promise.all([worker(),worker(),worker()]);
+ const files=pending.map(j=>workFiles[j]);let previous='';
+ await fillParts(transfer,files,(st,retry)=>{
+  const text=(retry?'正在重试，已保留 ':'正在加载材料　')+Math.floor(100*st.bytes/st.total)+'%';
+  if(text!==previous)$('loadMsg').textContent=previous=text
+ });
+ for(const j of pending)blocks.set(j,readBlock(j));
  return Promise.all(items.map(async({j,slot,key})=>{
   const pack=blocks.get(j);if(!pack?.[slot])throw Error('bad');
   const r=await step(pack[slot],key);
@@ -394,7 +475,8 @@ function heading(r,rows){
  if(!r.group)return r.pts+' 分'+(r.extra?' · 附加题':'');
  const indexes=rows.flatMap((o,i)=>r.group[2].includes(o.id)?[i+1]:[]);
  if(r.group[0]==='option')return (indexes.length===1?'已指定本题':indexes.join('、')+' 题选一')+' · '+r.group[1]+' 分';
- return '原卷题组共 '+r.group[1]+' 分'+(indexes.length===r.group[2].length?'':'（本份只含部分题目）')
+ return indexes.length===r.group[2].length?'练习第 '+indexes.join('、')+' 题合计 '+r.group[1]+' 分':
+  '原卷第 '+r.group[2].map(x=>x.split('-')[1]).join('、')+' 题共 '+r.group[1]+' 分，单题分值未拆分'
 }
 function score(rows){
  const codes=new Set(rows.map(r=>r.id)),saw=new Set();let total=0,opts=false,joined=false,partial=false;
@@ -419,7 +501,7 @@ function show(rows){
   if(!mats.has(r.mat.mid))mats.set(r.mat.mid,[]);
   mats.get(r.mat.mid).push(j+1)
  }
- $('desc').textContent='共 '+rows.length+' 道题'+(mats.size?'，含 '+mats.size+' 份材料':'')+'。'+score(rows)+'。';
+ $('desc').textContent='共 '+rows.length+' 道题'+(mats.size?'，附 '+mats.size+' 份阅读材料':'')+'。'+score(rows)+'。';
  $('taskList').innerHTML=rows.map((r,j)=>{
   const indexes=r.mat?mats.get(r.mat.mid):[];
   const lead=indexes[0]===j+1?'<details class="readingBlock" open id="source_'+j+'"><summary>阅读材料 <span>练习第 '+indexes.join('、')+' 题</span></summary>'+material(r.mat)+'</details>':'';
@@ -481,7 +563,7 @@ function show(rows){
  window.addEventListener('afterprint',()=>{folded.forEach(d=>d.open=false);folded=[]});
  $('print').onclick=()=>window.print()
 }
-let busy=false,done=false;
+let busy=false,done=false,interrupted=false;
 function fail(t,m,again=false){
  $('load').hidden=false;$('work').hidden=true;$('loadHead').textContent=t;$('loadMsg').textContent=m;
  $('workForm').hidden=false;$('retry').hidden=!again
@@ -497,17 +579,23 @@ async function begin(){
  const tag=parse(location.hash);
  if(!tag){fail('打开真题练习','请粘贴老师发来的完整练习链接，或重新扫描练习二维码。');return}
  if(!window.crypto?.subtle){fail('请使用系统浏览器','请在聊天软件菜单中选择用浏览器打开这份练习。');return}
- busy=true;
+ interrupted=false;busy=true;
+ $('loadMsg').textContent='正在整理本次练习的题目与阅读材料。';
  if(mirror){$('switch').href=mirror+'work.html#'+tag;$('switch').hidden=false}
  $('loadHead').textContent='正在打开练习';$('workForm').hidden=$('retry').hidden=true;
  try{const rows=await decode(tag);show(rows);done=true;$('workInput').value=''}
  catch(e){
-  if(e.message==='offline')fail('材料未能加载','请检查网络连接，或换一条线路打开。',true);
-  else fail('练习链接不完整','请复制完整的真题练习链接。课文对读链接对应另一套练习。',true)
+  if(e.message==='network'){
+   interrupted=true;
+   fail('连接暂时中断','已保留本页的加载进度。网络恢复后可继续，也可以换线路打开。',true)
+  }else if(e.message==='access')fail('当前线路未能读取材料','请换线路打开，或联系老师。');
+  else fail('练习链接不完整','请复制完整的真题练习链接。课文对读链接对应另一套练习。')
  }finally{busy=false}
 }
 $('workForm').onsubmit=e=>{e.preventDefault();const h=parse($('workInput').value);if(!h){$('loadMsg').textContent='没有识别到练习。请连同链接后半段一起复制。';return}history.replaceState(null,'',location.pathname+'#'+h);begin()};
-$('retry').onclick=()=>location.reload();
+$('retry').textContent='继续加载';
+$('retry').onclick=()=>interrupted?begin():location.reload();
+window.addEventListener('online',()=>{if(interrupted&&!busy&&!done)begin()});
 window.addEventListener('hashchange',()=>location.reload());
 begin()
 })();
